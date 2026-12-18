@@ -6,12 +6,13 @@
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `rico install` | Installe Rico dans le dépôt où vous vous trouvez. |
-| `rico install --yes` | Réinstalle avec les choix que vous avez déjà faits, sans poser de questions. |
+| `rico install` | Installe Rico dans le dépôt où vous vous trouvez. Là où Rico est déjà installé, il propose d'abord de mettre à jour en gardant vos choix (le défaut, comme `rico update`) ou de répondre de nouveau à toutes les questions. |
+| `rico install --yes` | Là où Rico est déjà installé : met à jour, sans poser de questions. |
 | `rico update` | Reconstruit et réinstalle. À lancer après une mise à jour de Rico ou la modification d'un agent. |
 | `rico status` | Liste vos projets, leurs outils d'IA et leurs tickets en cours. |
 | `rico mode [agentic\|sdd]` | Change la [façon de travailler](spec-driven-development.md). |
 | `rico connect` | Règle votre hébergeur de code, votre outil de tickets et votre outil de design. |
+| `rico guard` | Fait demander vos outils d'IA avant un push, une pull request ou un commentaire public. Proposé aussi à la fin de `rico install`. |
 | `rico extend <name>` | Ajoute vos propres règles à un agent ou à une commande. |
 | `rico tool [tool]` | Fait passer le projet à un autre outil d'IA : sauvegarde le dossier du projet dans un fichier, retire les liens de l'ancien outil, installe le nouveau. `--yes` ne demande rien. |
 | `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour les outils qui vous laissent choisir : OpenCode, Kilo Code, GitHub Copilot. |
@@ -52,7 +53,8 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 
 - Un dossier pour le projet dans `~/.rico/`, hors de tout dépôt.
 - Tous les agents et toutes les commandes de Rico, chacun nommé `rico-<name>` (`/rico-build`, `rico-reviewer`…). Ainsi, aucun ne prend le nom d'une commande que votre outil d'IA possède déjà, comme `/plan` ou `/review`. Il n'y a rien à choisir : seul `dev-assistant` est écarté en Spec Driven Development, où vous ne codez pas.
-- Des liens vers ce dossier dans votre dépôt, un par fichier, chacun masqué pour git sur votre machine.
+- Des liens vers ce dossier dans votre dépôt, un par fichier, chacun masqué pour git sur votre machine. Rico les ajoute à côté de vos propres fichiers et n'en remplace jamais un.
+- Là où un dossier de votre outil d'IA (`.opencode`, `.claude`…) est lui-même un lien vers un dossier que vous partagez entre projets, Rico demande avant d'y ajouter ses liens, à côté de vos fichiers. Tous les projets qui utilisent ce dossier voient alors les commandes de Rico. Si ce dossier est dans un dépôt git à lui (vos dotfiles), les liens de Rico y sont aussi masqués pour git. Répondez non, ou installez avec `--yes`, et Rico n'y écrit rien.
 - Si vous l'acceptez, un hook git qui relie tout seul les nouveaux worktrees.
 
 `rico uninstall` retire tout cela et rien d'autre.
@@ -71,6 +73,49 @@ Pour votre hébergeur de code (GitHub, GitLab, Bitbucket…), votre outil de tic
 
 Les jetons restent dans votre profil de shell ou votre trousseau, jamais dans les fichiers de Rico. Un outil qui n'est pas encore réglé est signalé comme tel : les agents vous posent alors la question au lieu d'essayer de l'installer.
 
+## Demander avant un push
+
+```sh
+rico guard
+```
+
+Les commandes de Rico s'arrêtent et demandent avant toute action publique. Mais un modèle peut ignorer une consigne écrite. Une règle de permission de l'outil d'IA ne peut pas être ignorée : c'est l'outil lui-même qui vous pose la question, quoi que le modèle ait décidé. `rico guard` ajoute de telles règles pour `git push`, pour la création, la fusion, le commentaire et la revue d'une pull request avec `gh` ou `glab`, et pour les outils du connecteur de votre hébergeur de code qui font la même chose.
+
+Pour chaque outil d'IA du projet, Rico montre le fichier et le nombre de règles, et n'écrit qu'avec votre accord :
+
+| Outil d'IA | Fichier | Portée |
+|---|---|---|
+| OpenCode | `~/.config/opencode/opencode.json` | tous vos projets |
+| Claude Code | `.claude/settings.local.json` | ce projet, masqué pour git |
+| Codex | `~/.codex/rules/rico.rules` | un fichier propre à Rico, tous vos projets |
+| Antigravity | `~/.gemini/antigravity-cli/settings.json` | tous vos projets |
+| Gemini CLI | `~/.gemini/policies/rico.toml` | un fichier propre à Rico, tous vos projets |
+| Devin / Windsurf | `.devin/config.local.json` | ce projet, masqué pour git |
+| Kilo Code | `~/.config/kilo/kilo.json` | tous vos projets |
+| JetBrains Junie | `~/.junie/allowlist.json` | tous vos projets |
+| Qwen Code | `~/.qwen/settings.json` | tous vos projets |
+| Factory Droid | `.factory/settings.local.json` | ce projet, masqué pour git |
+| Augment (Auggie) | `.augment/settings.local.json` | ce projet, masqué pour git |
+
+- Dans un fichier de réglages qui est à vous, Rico ajoute ses règles à côté des vôtres, après une sauvegarde, et n'en remplace aucune. La sauvegarde d'un fichier du dépôt va dans le dossier du projet, dans `~/.rico/` : git ne voit rien.
+- Rico ne touche pas à un fichier, et le dit, quand il contient des commentaires, ne peut pas être lu, est versionné dans git, ou se trouve dans un dossier d'outil qui est un lien vers un dossier partagé avec d'autres projets.
+- Une règle pour ce projet seulement est proposée par défaut. Une règle qui touche tous vos projets, c'est à vous de l'ouvrir : Entrée, et `--yes`, répondent non.
+- `rico uninstall` retire exactement les règles que Rico a ajoutées, et rien de ce qui est à vous.
+
+Là où Rico n'écrit aucune règle :
+
+- **Cursor (Grok Build)** demande pour toute commande absente de sa liste d'autorisations : n'y mettez pas `git push`.
+- **Grok Build (terminal)** a de telles règles (`[permission]` dans `~/.grok/config.toml`) ; Rico ne les écrit pas encore.
+- **GitHub Copilot** demande avant une commande qui modifie quelque chose, sauf en autopilot ; il n'a pas de règle qui force la question.
+- **Kiro** a de telles règles (`~/.kiro/settings/permissions.yaml`) ; Rico ne les écrit pas encore.
+- **Cline** demande avant une commande sauf si l'approbation automatique est activée ; il n'a pas de règle qui force la question.
+- **Amp** ne demande pas avant de lancer une commande, et n'a pas de règle qui force la question.
+- **Pi** n'a pas de système de permissions.
+- **Goose** n'a pas de règle sur une commande : seul son mode approve demande.
+- **Zed** a de telles règles (`agent.tool_permissions` dans ses réglages) ; Rico ne les écrit pas encore.
+- **Crush** demande avant chaque commande par défaut ; il n'a pas de règle qui force la question.
+- **Mistral Vibe** demande avant chaque commande shell par défaut.
+
 ## Ajouter vos propres règles
 
 ```sh
@@ -79,6 +124,8 @@ rico extend reviewer --global   # for all your projects
 ```
 
 Cette commande crée un fichier et affiche son chemin (et l'ouvre dans votre éditeur quand `EDITOR` est défini). Écrivez-y vos règles en mots simples, par exemple « toujours vérifier les migrations de base de données ». L'agent ou la commande les lit à chaque exécution. Vos règles s'ajoutent à celles de Rico : elles ne peuvent pas retirer une règle de sécurité, comme demander avant un push.
+
+Ne modifiez pas un fichier que Rico a installé (`.claude/skills/rico-quick/SKILL.md`…) : c'est un lien vers ce que Rico a construit, et le prochain `rico update` le reconstruit. Si vous l'avez fait, rien n'est perdu : avant de reconstruire, Rico copie chaque fichier que vous avez modifié ou ajouté dans `~/.rico/<project>/edited/`, les liste, et vous rappelle `rico extend`.
 
 ## Mettre à jour et retirer
 

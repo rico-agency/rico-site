@@ -5,8 +5,10 @@ Vous tapez ces commandes dans votre outil d'IA, dans le dépôt où vous avez la
 Trois choses valent pour toutes :
 
 - **Une commande s'arrête et demande.** À chaque arrêt, vous avez le choix entre « Valider », « Corriger » et « Arrêter », et vous pouvez toujours taper votre propre réponse.
-- **Rien n'est public sans votre accord.** Aucun commit, push, pull request ou commentaire ne part tout seul.
+- **Rien n'est public sans votre accord.** Aucun commit, push, pull request ou commentaire ne part tout seul. `rico guard` fait poser la question par l'outil d'IA lui-même avant un push ou une pull request, quand il a une telle règle ([détails](cli.md#demander-avant-un-push)).
 - **Vous pouvez partir et revenir.** Le travail est enregistré dans des fichiers. `/rico-status` vous dit où vous en êtes.
+
+Perdu ? `/rico-help` dit quoi faire maintenant et liste les commandes. Posez-lui aussi une question : `/rico-help comment relire une pull request ?`.
 
 Un `<ticket>` est une clé de votre outil de tickets (`PROJ-123`) ou une phrase.
 
@@ -30,9 +32,10 @@ Si une partie du travail est déjà faite (un affinage, un plan validé), `/rico
 
 Le parcours court, pour une petite correction.
 
-1. L'analyste vérifie qu'elle est vraiment petite et écrit un plan court. **Arrêt : vous validez.**
-2. Le code est écrit d'une traite, puis relu.
-3. **Arrêt : vous validez le commit.** La pull request vous est proposée.
+1. Si vous êtes sur la branche principale, Rico propose la branche du ticket et la crée avec votre accord. Rien n'est poussé.
+2. L'analyste vérifie qu'elle est vraiment petite et écrit un plan court. **Arrêt : vous validez.**
+3. Le code est écrit d'une traite, puis relu.
+4. **Arrêt : vous validez le commit.** La pull request vous est proposée.
 
 Si la correction grossit (un fichier hors du plan, une deuxième partie du code, un comportement que personne n'a décrit), Rico le dit et vous renvoie vers `/rico-build`.
 
@@ -41,7 +44,7 @@ Si la correction grossit (un fichier hors du plan, une deuxième partie du code,
 Les deux moitiés de `/rico-build`, quand vous les voulez séparées.
 
 - `/rico-plan` écrit l'analyse et le plan. Rien n'est codé.
-- `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un.
+- `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un. Sur la branche principale, il propose d'abord la branche du ticket.
 
 ## Avant le code
 
@@ -128,6 +131,10 @@ Après un ticket : ce qui s'est bien passé, ce qui s'est mal passé, ce qu'il f
 ### `/rico-status`
 
 Dit où en est un ticket, ce qui le bloque et quelle commande lancer ensuite. Il ne fait que lire : aucun agent ne tourne, rien ne change.
+
+### `/rico-help [question]`
+
+Dit quoi faire maintenant : `/rico-init` si le projet n'a pas encore été scanné, le ticket en cours, ou comment en commencer un. Puis elle liste les commandes par moment du travail. Avec une question, elle répond par la commande qui le fait. Elle ne fait que lire, comme `/rico-status`, vers laquelle elle renvoie pour le détail d'un ticket.
 
 ## Trois garde-fous
 

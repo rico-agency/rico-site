@@ -12,7 +12,7 @@ Rico fonctionne avec Claude Code, OpenCode, Codex et [une vingtaine d'autres out
 
 ## Installation
 
-Il vous faut macOS ou Linux, Python 3.9 ou plus récent, git et au moins un outil d'IA. Windows n'est pas pris en charge.
+Il vous faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git et au moins un outil d'IA. Sous Windows, activez d'abord le Mode développeur (Paramètres, Système, Espace développeurs) : Rico installe des liens, et Windows ne les autorise que dans ce mode.
 
 ```sh
 npm install -g rico-agent
@@ -37,7 +37,7 @@ Ouvrez votre outil d'IA dans le projet et tapez :
 | 1 | `/rico-init` | Une fois par projet. Rico lit votre code et note comment le projet fonctionne : zones, commandes, conventions, décisions d'architecture. |
 | 2 | `/rico-quick fix the typo on the login page` | Un premier petit changement : un plan court, le code, une revue. Deux validations. |
 | 3 | `/rico-build PROJ-123` | Un ticket complet : analyse, plan, code, revue, tests, pull request. |
-| à tout moment | `/rico-status` | Où en sont les choses et quelle commande lancer ensuite. |
+| à tout moment | `/rico-help` | Quoi faire maintenant, et toutes les commandes. `/rico-status` pour savoir où en est un ticket. |
 
 Un ticket peut être une clé de votre outil de tickets (Jira, Linear, GitHub issues…) ou une phrase.
 
@@ -53,6 +53,7 @@ Un ticket peut être une clé de votre outil de tickets (Jira, Linear, GitHub is
 | `/rico-pr` | Rédiger la pull request puis, avec votre accord, la pousser et l'ouvrir. |
 | `/rico-feedback` | Traiter les commentaires d'une pull request, comme auteur ou comme relecteur. |
 | `/rico-status` | Voir où en est un ticket. |
+| `/rico-help [question]` | Savoir quoi faire maintenant, ou quelle commande fait quelque chose. |
 
 **Avant le code**
 
@@ -128,7 +129,7 @@ rico model           # changer un modèle
 rico uninstall       # retirer Rico d'un projet
 ```
 
-Mettez à jour Rico lui-même avec `npm update -g rico-agent`, puis `rico update`. Toutes les commandes et leurs options : [docs/cli.md](docs/cli.md).
+Mettez à jour Rico lui-même avec `npm update -g rico-agent`, puis `rico update` (ou `rico install`, qui propose d'abord la mise à jour là où Rico est déjà installé). Toutes les commandes et leurs options : [docs/cli.md](docs/cli.md).
 
 ## État
 
