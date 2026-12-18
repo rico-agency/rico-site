@@ -31,6 +31,7 @@ jobs:
         with:
           repository: rico-agency/rico-agent
           path: rico
+          fetch-depth: 0  # the whole history: the sitemap dates each page by its last change
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

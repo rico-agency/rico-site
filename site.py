@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -294,12 +295,14 @@ class Site:
 <meta property="og:url" content="{urls[self.lang]}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{SITE}assets/avatar.png">
+<meta property="og:image" content="{SITE}assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(t["penguin"])}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(description)}">
-<meta name="twitter:image" content="{SITE}assets/avatar.png">
+<meta name="twitter:image" content="{SITE}assets/social.png">
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Rico for language models">
 {ld_tags}<link rel="icon" href="{root}assets/avatar.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css">
@@ -511,6 +514,15 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
         (self.out / "docs/index.html").write_text('<!doctype html><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=how-it-works/"><a href="how-it-works/">Docs</a>')
 
 
+def last_changed(*files):
+    """Date (YYYY-MM-DD) of the last commit that touched one of these files of the Rico repository; "" when git cannot say."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", *files], capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return out if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out) else ""
+
+
 def build(out):
     global VERSION
     VERSION = json.loads((ROOT / "package.json").read_text())["version"]
@@ -520,6 +532,7 @@ def build(out):
     (out / "assets").mkdir(parents=True)
     for name in ("logo.svg", "avatar.svg", "avatar.png", "roles.svg"):
         shutil.copy(ROOT / "assets" / name, out / "assets" / name)
+    shutil.copy(HERE / "assets/social.png", out / "assets/social.png")  # 1200x630, the preview of a shared link
     shutil.copy(HERE / "style.css", out / "style.css")
     crew = (ROOT / "assets/roles.svg").read_text()  # the same penguins without their backdrop, labels and arrows, to stand on the page itself
     crew = re.sub(r'\n  <rect x="6"[^\n]*\n  <path d="M12 400[^\n]*', "", crew)
@@ -536,8 +549,10 @@ def build(out):
 
     paths = ["", "skills/", "commands/"] + [f"docs/{n}/" for n in DOCS]
     alt = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{SITE}{folder}{p}"/>' for lang, folder in LANGS.items())
+    dates = {p: last_changed(f"docs/{p.split('/')[1]}.md" if p.startswith("docs/") else "README.md") for p in paths}  # the page follows its source
+    lastmod = lambda p: f"<lastmod>{dates[p]}</lastmod>" if dates[p] else ""
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-                                     + "".join(f"  <url><loc>{SITE}{folder}{p}</loc>{alt(p)}</url>\n" for folder in LANGS.values() for p in paths) + "</urlset>\n")
+                                     + "".join(f"  <url><loc>{SITE}{folder}{p}</loc>{lastmod(p)}{alt(p)}</url>\n" for folder in LANGS.values() for p in paths) + "</urlset>\n")
     (out / "robots.txt").write_text(f"# Everyone is welcome, search engines and AI assistants alike.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     en = sites["en"]
     skills = "\n".join(f"- `{c.strip('`')}`: {u}" for c, u in rows(en.readme["The commands"]))
