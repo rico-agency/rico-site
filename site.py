@@ -553,6 +553,8 @@ def build(out):
     lastmod = lambda p: f"<lastmod>{dates[p]}</lastmod>" if dates[p] else ""
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                      + "".join(f"  <url><loc>{SITE}{folder}{p}</loc>{lastmod(p)}{alt(p)}</url>\n" for folder in LANGS.values() for p in paths) + "</urlset>\n")
+    key = (HERE / "indexnow.key").read_text().strip()  # IndexNow: the file named after the key proves the site is ours
+    (out / f"{key}.txt").write_text(key + "\n")
     (out / "robots.txt").write_text(f"# Everyone is welcome, search engines and AI assistants alike.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     en = sites["en"]
     skills = "\n".join(f"- `{c.strip('`')}`: {u}" for c, u in rows(en.readme["The commands"]))

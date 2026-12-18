@@ -42,3 +42,7 @@ jobs:
           path: dist/site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell the search engines (IndexNow)
+        # The daily run only sends the pages that changed; a push or a manual run sends them all.
+        continue-on-error: true
+        run: python3 indexnow.py dist/site ${{ github.event_name == 'schedule' && '--recent' || '' }}
