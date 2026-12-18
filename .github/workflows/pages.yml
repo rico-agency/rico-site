@@ -1,0 +1,43 @@
+name: pages
+
+# Builds the website (site.py) and publishes it on GitHub Pages at https://rico-agent.com/.
+# The words come from the public repository of Rico (README, docs, assets); the style and the French translations
+# are in this repository. Runs at each push here, every day (so the site follows Rico), and on demand.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rico-agency/rico-agent
+          path: rico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build the site
+        run: RICO_SOURCE=rico python3 site.py dist/site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
