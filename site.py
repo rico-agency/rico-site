@@ -29,7 +29,7 @@ DOC_ROLE = {"how-it-works": "architect", "commands": "dev", "spec-driven-develop
 T = {  # every sentence the site adds to what the README and the docs say
     "en": {
         "tagline": "A team of AI agents for your tickets, in the AI tool you already use.",
-        "title": "Rico: a team of AI agents for your tickets",
+        "title": "Rico: a team of AI agents for Claude Code, OpenCode and Codex",
         "description": "Rico's agents analyze a ticket, plan it, code it step by step, review it and prepare the pull request, in the AI tool you already use. You validate at each stop.",
         "nav": ("Skills", "Commands", "Docs", "Install"), "github": "Rico on GitHub", "other": ("fr", "Français", "FR"),
         "footer": "early. MIT license.", "report": "Report a problem",
@@ -53,9 +53,9 @@ T = {  # every sentence the site adds to what the README and the docs say
         "install": ("Install", "Two commands, then <code>/rico-init</code>.",
                     "You need macOS or Linux, Python 3.9 or later, git, and at least one AI tool. Then run <code>rico install</code> in the git repository of your project. Nothing is written before the final confirmation.",
                     "To remove everything: <code>rico uninstall</code>."),
-        "skills_page": ("Skills · Rico", "Every skill of Rico, by moment: before the code, the ticket, the pull request. Each one stops and asks before anything is committed or pushed.",
+        "skills_page": ("Rico skills: the slash commands for your AI tool", "Every skill of Rico, by moment: before the code, the ticket, the pull request. Each one stops and asks before anything is committed or pushed.",
                         "Every skill, by moment.", 'You type them in your AI tool, in the repository where you ran <code>rico install</code>. Each one stops and asks: "Validate", "Correct" or "Stop". <a href="{L}docs/commands/">Each skill in detail</a>.'),
-        "commands_page": ("Commands · Rico", "The rico command in the terminal: install, update, status, integrations, way of working, AI tool, models, uninstall.",
+        "commands_page": ("The rico command line · Rico", "The rico command in the terminal: install, update, status, integrations, way of working, AI tool, models, uninstall.",
                           "The <code>rico</code> command.", 'You type these in your terminal. They install Rico, keep it up to date and change its settings; the work on tickets happens in your AI tool, with the <a href="{L}skills/">skills</a>. <a href="{L}docs/cli/">All commands and options</a>.'),
         "docs": "Docs", "docs_suffix": "Rico docs", "prev": "Previous", "next": "Next",
         "about": {
@@ -78,7 +78,7 @@ T = {  # every sentence the site adds to what the README and the docs say
     },
     "fr": {
         "tagline": "Une équipe d'agents IA pour vos tickets, dans l'outil IA que vous utilisez déjà.",
-        "title": "Rico : une équipe d'agents IA pour vos tickets",
+        "title": "Rico : une équipe d'agents IA pour Claude Code, OpenCode et Codex",
         "description": "Les agents de Rico analysent un ticket, le planifient, le codent étape par étape, relisent le code et préparent la pull request, dans l'outil IA que vous utilisez déjà. Vous validez à chaque arrêt.",
         "nav": ("Skills", "Commandes", "Docs", "Installer"), "github": "Rico sur GitHub", "other": ("en", "English", "EN"),
         "footer": "version jeune. Licence MIT.", "report": "Signaler un problème",
@@ -102,9 +102,9 @@ T = {  # every sentence the site adds to what the README and the docs say
         "install": ("Installer", "Deux commandes, puis <code>/rico-init</code>.",
                     "Il faut macOS ou Linux, Python 3.9 ou plus récent, git, et au moins un outil IA. Lancez ensuite <code>rico install</code> dans le dépôt git de votre projet. Rien n'est écrit avant la confirmation finale.",
                     "Pour tout retirer : <code>rico uninstall</code>."),
-        "skills_page": ("Skills · Rico", "Tous les skills de Rico, par moment : avant le code, le ticket, la pull request. Chacun s'arrête et demande avant tout commit ou push.",
+        "skills_page": ("Skills Rico : les commandes de votre outil IA", "Tous les skills de Rico, par moment : avant le code, le ticket, la pull request. Chacun s'arrête et demande avant tout commit ou push.",
                         "Tous les skills, par moment.", 'Vous les tapez dans votre outil IA, dans le dépôt où vous avez lancé <code>rico install</code>. Chacun s\'arrête et demande : « Valider », « Corriger » ou « Arrêter ». <a href="{L}docs/commands/">Chaque skill en détail</a>.'),
-        "commands_page": ("Commandes · Rico", "La commande rico dans le terminal : installer, mettre à jour, état, intégrations, façon de travailler, outil IA, modèles, désinstaller.",
+        "commands_page": ("La commande rico du terminal · Rico", "La commande rico dans le terminal : installer, mettre à jour, état, intégrations, façon de travailler, outil IA, modèles, désinstaller.",
                           "La commande <code>rico</code>.", 'Vous les tapez dans votre terminal. Elles installent Rico, le tiennent à jour et changent ses réglages ; le travail sur les tickets se fait dans votre outil IA, avec les <a href="{L}skills/">skills</a>. <a href="{L}docs/cli/">Toutes les commandes et options</a>.'),
         "docs": "Docs", "docs_suffix": "Docs Rico", "prev": "Précédent", "next": "Suivant",
         "about": {
@@ -304,7 +304,12 @@ class Site:
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{SITE}assets/social.png">
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Rico for language models">
-{ld_tags}<link rel="icon" href="{root}assets/avatar.svg" type="image/svg+xml">
+{ld_tags}<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/assets/avatar.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -470,10 +475,12 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
 </main>"""
         home = SITE + LANGS[self.lang]
         ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rico", "alternateName": "rico-agent", "description": t["tagline"], "url": home,
-               "inLanguage": self.lang, "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "softwareVersion": VERSION,
+               "inLanguage": self.lang, "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "softwareVersion": VERSION,
                "license": "https://opensource.org/licenses/MIT", "downloadUrl": NPM, "codeRepository": REPO, "sameAs": [REPO, NPM], "image": SITE + "assets/avatar.png",
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "rico-agency", "url": "https://github.com/rico-agency"}},
-              {"@context": "https://schema.org", "@type": "WebSite", "name": "Rico", "url": home, "description": t["tagline"], "inLanguage": self.lang},
+              {"@context": "https://schema.org", "@type": "Organization", "name": "Rico", "alternateName": ["rico-agent", "Rico Agent"], "url": SITE,
+               "logo": SITE + "assets/icon-512.png", "sameAs": [REPO, NPM, "https://github.com/rico-agency"]},
+              {"@context": "https://schema.org", "@type": "WebSite", "name": "Rico", "alternateName": ["Rico Agent", "rico-agent"], "url": home, "description": t["tagline"], "inLanguage": self.lang},
               {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": self.lang,
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
         self.write("", t["title"], t["description"], body, ld=ld)
@@ -533,6 +540,11 @@ def build(out):
     for name in ("logo.svg", "avatar.svg", "avatar.png", "roles.svg"):
         shutil.copy(ROOT / "assets" / name, out / "assets" / name)
     shutil.copy(HERE / "assets/social.png", out / "assets/social.png")  # 1200x630, the preview of a shared link
+    # The icon a search engine shows next to the site: Google wants a square of 48 pixels or a multiple, at a stable address,
+    # and looks for /favicon.ico first. Made once from assets/avatar.png of Rico; make them again if the avatar changes.
+    for name in ("favicon-48.png", "favicon-96.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+        shutil.copy(HERE / "assets" / name, out / "assets" / name)
+    shutil.copy(HERE / "assets/favicon.ico", out / "favicon.ico")
     shutil.copy(HERE / "style.css", out / "style.css")
     crew = (ROOT / "assets/roles.svg").read_text()  # the same penguins without their backdrop, labels and arrows, to stand on the page itself
     crew = re.sub(r'\n  <rect x="6"[^\n]*\n  <path d="M12 400[^\n]*', "", crew)
