@@ -72,6 +72,24 @@ The prompt, in plain words.
 
 Vos propres agents utilisent le même format, dans `~/.rico/<project>/agents/`. Quand l'un de vos agents couvre une partie du code, c'est lui qui code à cet endroit, à la place du `dev` général.
 
+### Un agent à vous qui suit le flux de travail
+
+Donnez-lui un rôle, et n'écrivez que ce qui lui est propre :
+
+```markdown
+---
+name: dev-front
+description: "Codes a step of the plan in the front end (React, TypeScript)."
+role: dev
+---
+You are the dev of the front end: `apps/web`, React 19 and TypeScript.
+State lives in the stores of `src/stores`; never edit `src/api/generated`.
+```
+
+À chaque construction, Rico ajoute à cet agent les règles que suit tout `dev` : lire la fiche du projet et le plan, ne toucher que les fichiers prévus, s'arrêter sur un comportement que personne n'a décrit, lancer les vérifications, ne jamais commiter. Quand ces règles changent dans une nouvelle version de Rico, `rico update` les apporte aussi à votre agent. Les règles que vous avez écrites pour le rôle avec `rico extend dev` lui parviennent aussi, avant les siennes (`rico extend dev-front`), qui l'emportent. Un rôle peut être n'importe quel agent de Rico (`dev`, `reviewer`, `qa`…), et un agent qui joue un rôle en lecture seule est en lecture seule, quoi que dise son propre en-tête.
+
+`rico install` et `rico update` vérifient aussi vos agents et disent ce qui ne va pas, sans s'arrêter : un en-tête illisible, un rôle qui n'existe pas, un agent `dev-<zone>` sans rôle, un agent de code que la fiche du projet ne nomme jamais (aucune commande ne l'appellerait), ou un agent qui prend le nom d'un agent de Rico et cesse donc de suivre ses mises à jour.
+
 ## Les badges
 
 Chaque agent a un badge : le pingouin et son accessoire, par exemple `🐧🔍 rico-analyst`. La session l'affiche avant de lancer un agent, et l'agent commence sa réponse par ce badge : vous voyez donc toujours qui travaille. Claude Code et OpenCode affichent aussi la couleur de l'agent.
