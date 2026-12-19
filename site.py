@@ -36,6 +36,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "title": "Rico: a team of AI agents for Claude Code, OpenCode and Codex",
         "description": "Rico's agents analyze a ticket, plan it, code it step by step, review it and prepare the pull request, in the AI tool you already use. You validate at each stop.",
         "nav": ("Skills", "Commands", "Docs", "Install"), "github": "Rico on GitHub", "other": ("fr", "Français", "FR"),
+        "theme": ("Theme: system", "Theme: light", "Theme: dark"),
         "footer": "early. MIT license.", "report": "Report a problem",
         "foot": ("Site", "Docs", "Project", "Changelog", "License", "Made for developers who want to keep the last word."), "copy": "Copy", "copied": "Copied",
         "pill": "nothing published without your yes", "skills": "skills", "agents": "agents", "agents_job": "agents, one job each", "tools": "AI tools supported",
@@ -55,7 +56,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "two": ("Two ways of working", "The ticket leads, or the spec does.", 'You choose at <code>rico install</code>, and change with <code>rico mode</code>. <a href="{L}docs/spec-driven-development/">More</a>.'),
         "faq_head": ("Questions", "What people ask first."),
         "install": ("Install", "Two commands, then <code>/rico-init</code>.",
-                    "You need macOS or Linux, Python 3.9 or later, git, and at least one AI tool. Then run <code>rico install</code> in the git repository of your project. Nothing is written before the final confirmation.",
+                    "You need macOS, Linux or Windows, Python 3.9 or later, git, and at least one AI tool. Then run <code>rico install</code> in the git repository of your project. Nothing is written before the final confirmation.",
                     "To remove everything: <code>rico uninstall</code>."),
         "skills_page": ("Rico skills: the slash commands for your AI tool", "Every skill of Rico, by moment: before the code, the ticket, the pull request. Each one stops and asks before anything is committed or pushed.",
                         "Every skill, by moment.", 'You type them in your AI tool, in the repository where you ran <code>rico install</code>. Each one stops and asks: "Validate", "Correct" or "Stop". <a href="{L}docs/commands/">Each skill in detail</a>.'),
@@ -86,6 +87,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "title": "Rico : une équipe d'agents IA pour Claude Code, OpenCode et Codex",
         "description": "Les agents de Rico analysent un ticket, le planifient, le codent étape par étape, relisent le code et préparent la pull request, dans l'outil IA que vous utilisez déjà. Vous validez à chaque arrêt.",
         "nav": ("Skills", "Commandes", "Docs", "Installer"), "github": "Rico sur GitHub", "other": ("en", "English", "EN"),
+        "theme": ("Thème : système", "Thème : clair", "Thème : sombre"),
         "footer": "version jeune. Licence MIT.", "report": "Signaler un problème",
         "foot": ("Site", "Docs", "Projet", "Journal des versions", "Licence", "Fait pour les développeurs qui veulent garder le dernier mot."), "copy": "Copier", "copied": "Copié",
         "pill": "rien n'est publié sans votre accord", "skills": "skills", "agents": "agents", "agents_job": "agents, un métier chacun", "tools": "outils IA pris en charge",
@@ -105,7 +107,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "two": ("Deux façons de travailler", "Le ticket mène, ou la spec.", 'Vous choisissez à <code>rico install</code>, et vous changez avec <code>rico mode</code>. <a href="{L}docs/spec-driven-development/">En savoir plus</a>.'),
         "faq_head": ("Questions", "Ce qu'on demande en premier."),
         "install": ("Installer", "Deux commandes, puis <code>/rico-init</code>.",
-                    "Il faut macOS ou Linux, Python 3.9 ou plus récent, git, et au moins un outil IA. Lancez ensuite <code>rico install</code> dans le dépôt git de votre projet. Rien n'est écrit avant la confirmation finale.",
+                    "Il faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git, et au moins un outil IA. Lancez ensuite <code>rico install</code> dans le dépôt git de votre projet. Rien n'est écrit avant la confirmation finale.",
                     "Pour tout retirer : <code>rico uninstall</code>."),
         "skills_page": ("Skills Rico : les commandes de votre outil IA", "Tous les skills de Rico, par moment : avant le code, le ticket, la pull request. Chacun s'arrête et demande avant tout commit ou push.",
                         "Tous les skills, par moment.", 'Vous les tapez dans votre outil IA, dans le dépôt où vous avez lancé <code>rico install</code>. Chacun s\'arrête et demande : « Valider », « Corriger » ou « Arrêter ». <a href="{L}docs/commands/">Chaque skill en détail</a>.'),
@@ -132,6 +134,12 @@ T = {  # every sentence the site adds to what the README and the docs say
         ],
     },
 }
+
+
+_ICON = '<svg class="{}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+THEME_ICONS = (_ICON.format("auto", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>')  # half and half: the system decides
+               + _ICON.format("light", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
+               + _ICON.format("dark", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'))
 
 
 def slug(text):
@@ -297,6 +305,7 @@ class Site:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{{var m=localStorage.getItem("rico-theme");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}}catch(e){{}}</script>
 {switch}<title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{urls[self.lang]}">
@@ -334,6 +343,7 @@ class Site:
     <a href="{L}docs/how-it-works/"{on("docs")}>{t["nav"][2]}</a>
     <a class="x" href="{L}#install">{t["nav"][3]}</a>
     <a class="lang" href="{root}{LANGS[other]}{path}" hreflang="{other}" lang="{other}" data-lang="{other}" title="{other_name}">{other_short}</a>
+    <button class="theme" type="button" data-labels="{e("|".join(t["theme"]))}" aria-label="{e(t["theme"][0])}" title="{e(t["theme"][0])}">{THEME_ICONS}</button>
     <a class="code" href="{REPO}" aria-label="{t["github"]}" title="{t["github"]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg></a>
   </nav>
 </div></header>
@@ -382,6 +392,17 @@ document.querySelectorAll("[data-copy]").forEach(function (b) {{
     links.forEach(function (a) {{ a.classList.toggle("now", a === now); }});
   }}
   addEventListener("scroll", mark, {{ passive: true }}); mark();
+}})();
+(function () {{  // the theme: system, then light, then dark, kept for the next visit
+  var b = document.querySelector("button.theme"), root = document.documentElement, modes = ["", "light", "dark"], labels = b.dataset.labels.split("|");
+  function show() {{ var k = Math.max(0, modes.indexOf(root.dataset.theme || "")); b.title = labels[k]; b.setAttribute("aria-label", labels[k]); }}
+  b.addEventListener("click", function () {{
+    var next = modes[(modes.indexOf(root.dataset.theme || "") + 1) % 3];
+    if (next) root.dataset.theme = next; else delete root.dataset.theme;
+    try {{ if (next) localStorage.setItem("rico-theme", next); else localStorage.removeItem("rico-theme"); }} catch (e) {{}}
+    show();
+  }});
+  show();
 }})();
 document.querySelectorAll("[data-lang]").forEach(function (a) {{
   a.addEventListener("click", function () {{ try {{ localStorage.setItem("rico-lang", a.dataset.lang); }} catch (e) {{}} }});
