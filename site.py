@@ -368,6 +368,21 @@ document.querySelectorAll("[data-copy]").forEach(function (b) {{
     }});
   }});
 }});
+(function () {{  // on a small screen the menu is one scrolling row: bring the current page into view
+  var on = document.querySelector(".side a.on");
+  if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 24;
+}})();
+(function () {{  // the menu of a doc shows the section being read
+  var links = document.querySelectorAll(".side .sub a"), heads = [];
+  links.forEach(function (a) {{ var h = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (h) heads.push([h, a]); }});
+  if (!heads.length) return;
+  function mark() {{
+    var now = heads[0][1];
+    heads.forEach(function (x) {{ if (x[0].getBoundingClientRect().top < 140) now = x[1]; }});
+    links.forEach(function (a) {{ a.classList.toggle("now", a === now); }});
+  }}
+  addEventListener("scroll", mark, {{ passive: true }}); mark();
+}})();
 document.querySelectorAll("[data-lang]").forEach(function (a) {{
   a.addEventListener("click", function () {{ try {{ localStorage.setItem("rico-lang", a.dataset.lang); }} catch (e) {{}} }});
 }});
@@ -515,16 +530,28 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
                 f'{self.install_box()}<div class="grid" style="margin-top:28px">{cards}</div></section></main>')
         self.write("commands/", title, description, body, "commands", [self.crumbs(("Rico", ""), (t["nav"][1], "commands/"))])
 
+    def sidebar(self, L, here, text):
+        """The menu on the left of a doc or a guide: every page, and under the current one its `## ` sections."""
+        def entry(key, href, label):
+            if key != here:
+                return f'<a href="{href}">{label}</a>'
+            heads = re.findall(r"^## (.*)$", re.sub(r"^```.*?^```", "", text, flags=re.S | re.M), re.M)
+            parts = "".join(f'<a href="#{slug(inline(h, L))}">{inline(h, L)}</a>' for h in heads)
+            return f'<a class="on" href="{href}" aria-current="page">{label}</a>' + (f'<div class="sub">{parts}</div>' if parts else "")
+        docs = "".join(entry(f"docs/{n}", f"{L}docs/{n}/", inline(self.titles[n], L)) for n in DOCS)
+        guides = "".join(entry(n, f"{L}{n}/", html.escape(g["nav"])) for n, g in self.guides.items())
+        return (f'<aside class="side"><nav aria-label="{self.t["docs"]}"><p class="h">{self.t["docs"]}</p>{docs}'
+                f'<p class="h">{self.t["guides"]}</p>{guides}</nav></aside>')
+
     def doc_pages(self):
         t, L = self.t, "../../"
         root = L + "../" * LANGS[self.lang].count("/")
         for k, (name, text) in enumerate(self.docs.items()):
-            tabs = "".join(f'<a href="{L}docs/{n}/"{" class=on" if n == name else ""}>{inline(self.titles[n], L)}</a>' for n in DOCS)
             title, _, rest = text.partition("\n")
             rest = re.sub(r"\n---\n+[^\n]*README[^\n]*\n*\Z", "\n", rest)  # the "back to the README" line means nothing on the site
             before = f'<a href="{L}docs/{DOCS[k - 1]}/"><span>{t["prev"]}</span>{inline(self.titles[DOCS[k - 1]], L)}</a>' if k else "<span></span>"
             after = f'<a class="next" href="{L}docs/{DOCS[k + 1]}/"><span>{t["next"]}</span>{inline(self.titles[DOCS[k + 1]], L)}</a>' if k + 1 < len(DOCS) else ""
-            body = (f'<main class="wrap doc"><nav class="tabs">{tabs}</nav>'
+            body = (f'<main class="wrap docs">{self.sidebar(L, f"docs/{name}", rest)}'
                     f'<article><div class="dochead">{char(DOC_ROLE[name], root, "char lg")}<h1>{inline(title.lstrip("# "), L)}</h1></div>'
                     f'{markdown(rest, L, root)}<nav class="pager">{before}{after}</nav></article></main>')
             head, about = plain(self.titles[name]), t["about"][name]
@@ -544,7 +571,7 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
             head = plain(title.lstrip("# "))
             others = "".join(f'<a class="card" href="{L}{n}/"><h3>{html.escape(o["nav"])}</h3><p>{html.escape(o["description"])}</p></a>'
                              for n, o in self.guides.items() if n != name)
-            body = (f'<main class="wrap doc"><article><div class="dochead">{char(GUIDE_ROLE[name], root, "char lg")}<h1>{inline(title.lstrip("# "), L)}</h1></div>'
+            body = (f'<main class="wrap docs">{self.sidebar(L, name, rest)}<article><div class="dochead">{char(GUIDE_ROLE[name], root, "char lg")}<h1>{inline(title.lstrip("# "), L)}</h1></div>'
                     f'{markdown(rest, L, root)}<h2 id="install">{t["guide_install"]}</h2>{self.install_box()}'
                     f'<h2>{t["more_guides"]}</h2><div class="grid guides">{others}</div></article></main>')
             self.write(f"{name}/", g["title"], g["description"], body, "", [
