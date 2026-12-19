@@ -130,7 +130,11 @@ Enregistre une décision d'architecture, ou en révise une. Une décision rempla
 
 ### `/rico-retro`
 
-Après un ticket : ce qui s'est bien passé, ce qui s'est mal passé, ce qu'il faut retenir. Vous choisissez les notes à garder. Les tickets suivants les lisent.
+Après un ticket : ce qui s'est bien passé, ce qui s'est mal passé, ce qu'il faut retenir. Vous choisissez ce qui est gardé. Les tickets suivants le lisent.
+
+- **Elle travaille sur des faits.** Elle compare les fichiers nommés par le plan aux fichiers réellement modifiés, lit ce que la revue et les tests ont trouvé, et écarte ce qu'elle ne peut pas appuyer sur une ligne du ticket, un commit ou un fil de discussion.
+- **Elle vérifie ce qui était déjà écrit.** Pour chaque note, règle et décision qui s'appliquait au ticket : suivie, pas suivie, ou fausse. Une note qui n'a pas empêché le problème est reformulée ou déplacée, pas répétée.
+- **Chaque leçon va là où elle sera lue.** Une règle d'une partie du code va dans les règles de cette partie, une habitude d'un agent dans son extension, un fait du projet dans la fiche du projet, un changement d'architecture dans une décision, et le reste dans une note de mémoire qui dit quand elle s'applique.
 
 ### `/rico-status`
 
