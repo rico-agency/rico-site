@@ -94,6 +94,10 @@ Pour un ticket gros ou flou.
 
 Relit un diff local, une branche ou une pull request. Le relecteur ne modifie jamais le code. Après les corrections, il relit.
 
+- **Quatre regards**, l'un après l'autre : les cas limites, ce qu'aucun test n'attraperait, les règles et les décisions d'architecture de votre projet, et la sécurité sur ce que le changement touche.
+- **Il lance les vérifications** : le contrôle du format, l'analyse statique et les tests des parties touchées. Ce qu'il n'a pas pu lancer est écrit dans les angles morts ; il ne dit jamais que les tests passent sans les avoir lancés.
+- **Il remet en cause ses propres remarques** avant de les montrer. Celle qu'il peut réfuter est retirée ; chaque remarque gardée porte `confirmed` ou `to check`. Un problème qui existait déjà avant le changement est listé à part.
+
 ### `/rico-acceptance-testing`
 
 Teste ce qui a été construit par rapport au ticket. Le qa propose les cas, puis vous choisissez qui les joue : le qa, vous avec des cas de test écrits, ou les deux. Vous recevez un rapport avec les preuves.
