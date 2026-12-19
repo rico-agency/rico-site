@@ -71,6 +71,6 @@ Lost? `/rico-help` says what to do next.
 
 ## Use another tool too
 
-The same agents and commands also install in [Claude Code](guides/claude-code.md), [Codex](guides/codex.md) and [about twenty other AI tools](../docs/ai-tools.md). `rico tool claude` switches a project to another tool without losing its notes, rules or tickets.
+The same agents and commands also install in [Claude Code](guides/claude-code.md), [Codex](guides/codex.md) and [Antigravity](guides/antigravity.md). `rico tool claude` switches a project to another tool without losing its notes, rules or tickets.
 
 To go further: [how Rico works](../docs/how-it-works.md), [every command in detail](../docs/commands.md), or [Spec Driven Development with AI agents](guides/spec-driven-development.md).

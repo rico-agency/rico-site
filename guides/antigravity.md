@@ -64,6 +64,6 @@ Lost? The skill `rico-help` says what to do next.
 
 ## Use another tool too
 
-The same work also installs in [Claude Code](guides/claude-code.md), [OpenCode](guides/opencode.md) and [Codex](guides/codex.md), the three tools Rico is checked against, and in [about twenty others](../docs/ai-tools.md). `rico tool claude` switches a project to another tool without losing its notes, rules or tickets.
+The same work also installs in [Claude Code](guides/claude-code.md), [OpenCode](guides/opencode.md) and [Codex](guides/codex.md), the three tools Rico is checked against. `rico tool claude` switches a project to another tool without losing its notes, rules or tickets.
 
 To go further: [how Rico works](../docs/how-it-works.md), [every command in detail](../docs/commands.md), or [Spec Driven Development with AI agents](guides/spec-driven-development.md).

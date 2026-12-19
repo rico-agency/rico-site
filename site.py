@@ -46,7 +46,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "gates": [("Plan", "analyst · PLAN.md · 5 steps", "Validated"), ("Code", "dev · step 3/5 · commit ready", "Your turn"),
                   ("Review", "reviewer · reads everything that changed", "Next"), ("Pull request", "publisher · nothing pushed yet", "Waits for your yes")],
         "way": ("Not a prompt. A way of working.", "Your repository stays yours.",
-                'Rico works with Claude Code, OpenCode, Codex and <a href="{L}docs/ai-tools/">about twenty other AI tools</a>. It adds nothing to your repository that your team can see.'),
+                'Rico works with <a href="{L}docs/ai-tools/">four AI tools</a>: Claude Code, OpenCode, Codex and Antigravity. It adds nothing to your repository that your team can see.'),
         "job": ("A team for the whole job", "From a vague idea to a pull request."),
         "steps": [("Before the code", "Frame the problem, describe the journeys, slice the work."), ("Do the ticket", "Analysis, plan, code step by step, review. A stop at each stage."),
                   ("Ship it", "Test against the ticket, write the pull request, handle the comments.")],
@@ -68,12 +68,12 @@ T = {  # every sentence the site adds to what the README and the docs say
             "how-it-works": "Where Rico keeps its files, how it builds its agents for each AI tool, and why your repository stays clean.",
             "commands": "Each Rico skill in detail: what it does, which agents it calls and where it stops to ask you.",
             "spec-driven-development": "The two ways of working with Rico: the Agentic workflow, where the ticket leads, and Spec Driven Development, where a written spec does.",
-            "ai-tools": "The AI tools Rico supports (Claude Code, OpenCode, Codex and about twenty others), and the checklist for a first run.",
+            "ai-tools": "The four AI tools Rico supports (Claude Code, OpenCode, Codex and Antigravity), and the checklist for a first run.",
             "cli": "The rico command in the terminal: install step by step, update, integrations, models, your own rules, uninstall.",
         },
         "faq": [
             ("What is Rico?", "Rico is an open source command-line tool that installs a team of AI agents in the AI coding tool you already use. You give a ticket: the agents analyze it, write a plan, code it step by step, review the code, test it and prepare the pull request. You validate at each stop."),
-            ("Which AI tools does Rico work with?", "Claude Code, OpenCode and Codex are the reference tools. Rico also builds its agents and skills for about twenty other AI tools, written from their documentation and not yet run."),
+            ("Which AI tools does Rico work with?", "Four: Claude Code, OpenCode, Codex and Antigravity. The first three are the reference tools, the ones Rico is checked against. Antigravity is written from its documentation and not yet run."),
             ("Does Rico change my repository?", "No. Rico's files live in ~/.rico/, outside git. Your repository only gets links, hidden from git on your machine, so git status does not change and your team sees nothing. The one exception is Spec Driven Development, where the specs are committed after your validation."),
             ("Can Rico commit, push or open a pull request on its own?", "No. Commits, pushes, pull requests and comments all wait for your \"Validate\". Rico never installs a tool for you, never logs in and never stores a token."),
             ("How do I install Rico?", "Run npm install -g rico-agent, then rico install in the git repository of your project. You need macOS, Linux or Windows, Python 3.9 or later, git and at least one AI tool. On Windows, turn on Developer Mode first."),
@@ -97,7 +97,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "gates": [("Plan", "analyst · PLAN.md · 5 étapes", "Validé"), ("Code", "dev · étape 3/5 · commit prêt", "À vous"),
                   ("Revue", "reviewer · relit tout ce qui a changé", "Ensuite"), ("Pull request", "publisher · rien n'est poussé", "Attend votre accord")],
         "way": ("Pas un prompt. Une façon de travailler.", "Votre dépôt reste le vôtre.",
-                'Rico fonctionne avec Claude Code, OpenCode, Codex et <a href="{L}docs/ai-tools/">une vingtaine d\'autres outils IA</a>. Il n\'ajoute à votre dépôt rien que votre équipe puisse voir.'),
+                'Rico fonctionne avec <a href="{L}docs/ai-tools/">quatre outils IA</a> : Claude Code, OpenCode, Codex et Antigravity. Il n\'ajoute à votre dépôt rien que votre équipe puisse voir.'),
         "job": ("Une équipe pour tout le travail", "D'une idée vague à la pull request."),
         "steps": [("Avant le code", "Cadrer le problème, décrire les parcours, découper le travail."), ("Faire le ticket", "Analyse, plan, code étape par étape, revue. Un arrêt à chaque étape."),
                   ("Livrer", "Tester par rapport au ticket, écrire la pull request, traiter les commentaires.")],
@@ -119,12 +119,12 @@ T = {  # every sentence the site adds to what the README and the docs say
             "how-it-works": "Où Rico range ses fichiers, comment il construit ses agents pour chaque outil IA, et pourquoi votre dépôt reste propre.",
             "commands": "Chaque skill de Rico en détail : ce qu'il fait, quels agents il appelle et où il s'arrête pour vous demander.",
             "spec-driven-development": "Les deux façons de travailler avec Rico : l'Agentic workflow, où le ticket mène, et le Spec Driven Development, où c'est une spec écrite.",
-            "ai-tools": "Les outils IA pris en charge par Rico (Claude Code, OpenCode, Codex et une vingtaine d'autres), et la liste de contrôle du premier lancement.",
+            "ai-tools": "Les quatre outils IA pris en charge par Rico (Claude Code, OpenCode, Codex et Antigravity), et la liste de contrôle du premier lancement.",
             "cli": "La commande rico dans le terminal : installation pas à pas, mise à jour, intégrations, modèles, vos propres règles, désinstallation.",
         },
         "faq": [
             ("Qu'est-ce que Rico ?", "Rico est un outil en ligne de commande open source qui installe une équipe d'agents IA dans l'outil de code IA que vous utilisez déjà. Vous donnez un ticket : les agents l'analysent, écrivent un plan, le codent étape par étape, relisent le code, le testent et préparent la pull request. Vous validez à chaque arrêt."),
-            ("Avec quels outils IA Rico fonctionne-t-il ?", "Claude Code, OpenCode et Codex sont les outils de référence. Rico construit aussi ses agents et ses skills pour une vingtaine d'autres outils IA, écrits d'après leur documentation et pas encore essayés."),
+            ("Avec quels outils IA Rico fonctionne-t-il ?", "Quatre : Claude Code, OpenCode, Codex et Antigravity. Les trois premiers sont les outils de référence, ceux avec lesquels Rico est vérifié. Antigravity est écrit d'après sa documentation et pas encore essayé."),
             ("Rico modifie-t-il mon dépôt ?", "Non. Les fichiers de Rico sont dans ~/.rico/, hors de git. Votre dépôt ne reçoit que des liens, cachés de git sur votre machine : git status ne change pas et votre équipe ne voit rien. Seule exception, le Spec Driven Development, où les specs sont commitées après votre validation."),
             ("Rico peut-il commiter, pousser ou ouvrir une pull request tout seul ?", "Non. Les commits, les push, les pull requests et les commentaires attendent tous votre « Valider ». Rico n'installe jamais d'outil à votre place, ne se connecte jamais et ne garde aucun jeton."),
             ("Comment installer Rico ?", "Lancez npm install -g rico-agent, puis rico install dans le dépôt git de votre projet. Il faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git et au moins un outil IA. Sous Windows, activez d'abord le Mode développeur."),
@@ -657,7 +657,7 @@ def build(out):
 
 > {en.t["tagline"]} You give a ticket: Rico's agents analyze it, write a plan, code it step by step, review the code, test it and prepare the pull request. You validate at each stop: nothing is committed, pushed or published without your yes.
 
-Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npm install -g rico-agent`, then `rico install` in a git repository. It needs macOS, Linux or Windows, Python 3.9 or later and git. It works with Claude Code, OpenCode, Codex and about twenty other AI tools. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
+Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npm install -g rico-agent`, then `rico install` in a git repository. It needs macOS, Linux or Windows, Python 3.9 or later and git. It works with four AI tools: Claude Code, OpenCode, Codex and Antigravity. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
 
 ## Docs
 

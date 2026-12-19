@@ -15,7 +15,7 @@
 | `rico guard` | Fait demander vos outils d'IA avant un push, une pull request ou un commentaire public. Proposé aussi à la fin de `rico install`. |
 | `rico extend <name>` | Ajoute vos propres règles à un agent ou à une commande. |
 | `rico tool [tool]` | Fait passer le projet à un autre outil d'IA : sauvegarde le dossier du projet dans un fichier, retire les liens de l'ancien outil, installe le nouveau. `--yes` ne demande rien. |
-| `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour les outils qui vous laissent choisir : OpenCode, Kilo Code, GitHub Copilot. |
+| `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour l'outil qui vous laisse choisir : OpenCode. |
 | `rico model <level\|agent> <model>` | Change le modèle d'un niveau (`strong`, `standard`, `fast`) ou d'un seul agent, puis reconstruit. Un tiret à la place du modèle rétablit la valeur par défaut. Sans arguments : identique à `rico models choose`. |
 | `rico models [tool]` | Affiche les modèles que Rico connaît pour chaque outil d'IA. |
 | `rico models choose [project]` | Redemande le modèle et l'effort des agents, puis reconstruit. Sans nom : le projet du dossier courant. |
@@ -37,7 +37,7 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 2. **Façon de travailler** : Agentic workflow ou Spec Driven Development.
 3. **Projet** : Rico trouve le dépôt et propose un nom. En Spec Driven Development, il demande aussi où ranger les specs dans votre dépôt.
 4. **Outil d'IA** : une liste où vous en choisissez un. L'outil trouvé sur votre machine est déjà sélectionné : déplacez-vous avec les flèches, confirmez avec Entrée. Sans terminal où dessiner (un script, un tube), Rico affiche à la place des numéros à taper, et vous pouvez alors donner plusieurs outils.
-5. **Modèles** : OpenCode, Kilo Code et GitHub Copilot donnent accès aux modèles de plusieurs éditeurs. Rico demande donc d'abord lesquels vous utilisez. Pour OpenCode, il demande lesquels se trouvent derrière : Claude, GPT, Gemini, GitHub Copilot, DeepSeek, Mistral, Grok, OpenRouter ou un autre fournisseur. Choisissez-en un, ou le modèle de votre session. Le modèle de chaque niveau de travail est ensuite proposé parmi ceux de ce fournisseur : vous le gardez, vous en choisissez un autre ou vous en tapez un. Puis, pour chaque outil d'IA, un tableau des agents avec leur modèle et leur effort. Entrée les garde tous. Pour en changer certains, cochez-les avec Espace, puis choisissez le modèle et l'effort de chacun dans une liste où la valeur recommandée est signalée. Vous pouvez aussi taper le nom d'un modèle que Rico ne connaît pas.
+5. **Modèles** : OpenCode donne accès aux modèles de plusieurs éditeurs. Rico demande donc d'abord lesquels se trouvent derrière : Claude, GPT, Gemini, GitHub Copilot, DeepSeek, Mistral, Grok, OpenRouter ou un autre fournisseur. Choisissez-en un, ou le modèle de votre session. Le modèle de chaque niveau de travail est ensuite proposé parmi ceux de ce fournisseur : vous le gardez, vous en choisissez un autre ou vous en tapez un. Puis, pour chaque outil d'IA, un tableau des agents avec leur modèle et leur effort. Entrée les garde tous. Pour en changer certains, cochez-les avec Espace, puis choisissez le modèle et l'effort de chacun dans une liste où la valeur recommandée est signalée. Vous pouvez aussi taper le nom d'un modèle que Rico ne connaît pas.
 6. **Portée** : `project` installe dans ce dépôt seulement ; `global` rend les agents disponibles dans tous vos projets.
 7. **Récapitulatif et confirmation.** Puis Rico installe.
 8. **Worktrees** : Rico propose un hook git qui relie tout seul les nouveaux worktrees.
@@ -89,32 +89,11 @@ Pour chaque outil d'IA du projet, Rico montre le fichier et le nombre de règles
 | Claude Code | `.claude/settings.local.json` | ce projet, masqué pour git |
 | Codex | `~/.codex/rules/rico.rules` | un fichier propre à Rico, tous vos projets |
 | Antigravity | `~/.gemini/antigravity-cli/settings.json` | tous vos projets |
-| Gemini CLI | `~/.gemini/policies/rico.toml` | un fichier propre à Rico, tous vos projets |
-| Devin / Windsurf | `.devin/config.local.json` | ce projet, masqué pour git |
-| Kilo Code | `~/.config/kilo/kilo.json` | tous vos projets |
-| JetBrains Junie | `~/.junie/allowlist.json` | tous vos projets |
-| Qwen Code | `~/.qwen/settings.json` | tous vos projets |
-| Factory Droid | `.factory/settings.local.json` | ce projet, masqué pour git |
-| Augment (Auggie) | `.augment/settings.local.json` | ce projet, masqué pour git |
 
 - Dans un fichier de réglages qui est à vous, Rico ajoute ses règles à côté des vôtres, après une sauvegarde, et n'en remplace aucune. La sauvegarde d'un fichier du dépôt va dans le dossier du projet, dans `~/.rico/` : git ne voit rien.
 - Rico ne touche pas à un fichier, et le dit, quand il contient des commentaires, ne peut pas être lu, est versionné dans git, ou se trouve dans un dossier d'outil qui est un lien vers un dossier partagé avec d'autres projets.
 - Une règle pour ce projet seulement est proposée par défaut. Une règle qui touche tous vos projets, c'est à vous de l'ouvrir : Entrée, et `--yes`, répondent non.
 - `rico uninstall` retire exactement les règles que Rico a ajoutées, et rien de ce qui est à vous.
-
-Là où Rico n'écrit aucune règle :
-
-- **Cursor (Grok Build)** demande pour toute commande absente de sa liste d'autorisations : n'y mettez pas `git push`.
-- **Grok Build (terminal)** a de telles règles (`[permission]` dans `~/.grok/config.toml`) ; Rico ne les écrit pas encore.
-- **GitHub Copilot** demande avant une commande qui modifie quelque chose, sauf en autopilot ; il n'a pas de règle qui force la question.
-- **Kiro** a de telles règles (`~/.kiro/settings/permissions.yaml`) ; Rico ne les écrit pas encore.
-- **Cline** demande avant une commande sauf si l'approbation automatique est activée ; il n'a pas de règle qui force la question.
-- **Amp** ne demande pas avant de lancer une commande, et n'a pas de règle qui force la question.
-- **Pi** n'a pas de système de permissions.
-- **Goose** n'a pas de règle sur une commande : seul son mode approve demande.
-- **Zed** a de telles règles (`agent.tool_permissions` dans ses réglages) ; Rico ne les écrit pas encore.
-- **Crush** demande avant chaque commande par défaut ; il n'a pas de règle qui force la question.
-- **Mistral Vibe** demande avant chaque commande shell par défaut.
 
 ## Ajouter vos propres règles
 

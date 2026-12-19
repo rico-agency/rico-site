@@ -7,7 +7,7 @@ Rico écrit ses agents et ses commandes une seule fois, puis les installe au for
 | Niveau | Outils | Ce que cela veut dire |
 |---|---|---|
 | Référence | Claude Code, OpenCode, Codex | Rico est construit et vérifié d'abord avec ceux-ci. |
-| Pas encore essayé | tous les autres outils du tableau ci-dessous | Écrit à partir de la documentation publique de l'outil. Les dossiers, les formats de fichier et les noms de modèle n'ont pas été vérifiés dans l'outil lui-même. |
+| Pas encore essayé | Antigravity | Écrit à partir de la documentation publique de l'outil. Les dossiers, les formats de fichier et les noms de modèle n'ont pas été vérifiés dans l'outil lui-même. |
 
 `rico install` vous prévient quand vous choisissez un outil qui n'a pas encore été essayé. Merci de [signaler](https://github.com/rico-agency/rico-agent/issues) ce qui ne correspond pas : c'est le moyen le plus rapide de faire d'un outil un outil de référence.
 
@@ -33,22 +33,8 @@ Si le point 1 ou 2 échoue alors que `rico status` montre les liens, l'outil ne 
 | OpenCode | `.opencode/agents` | `.opencode/commands` | `.opencode/skills` |
 | Codex | `.codex/agents` (TOML) | → skills | `.agents/skills` |
 | Antigravity | → skills | → skills | `.agents/skills` |
-| Cursor | `.cursor/agents` | → skills | `.agents/skills` |
-| Gemini CLI | `.gemini/agents` | `.gemini/commands` (TOML) | `.agents/skills` |
-| GitHub Copilot | `.github/agents` | → skills | `.agents/skills` |
-| Devin / Windsurf | `.devin/agents` | `.devin/workflows` | `.agents/skills` |
-| Kilo Code | `.kilo/agents` | `.kilo/commands` | `.agents/skills` |
-| JetBrains Junie | `.junie/agents` | `.junie/commands` | `.agents/skills` |
-| Kiro | `.kiro/agents` | `.kiro/prompts` | `.kiro/skills` |
-| Qwen Code | `.qwen/agents` | `.qwen/commands` | `.agents/skills` |
-| Factory Droid | `.factory/droids` | `.factory/commands` | `.agents/skills` |
-| Augment (Auggie) | `.augment/agents` | `.augment/commands` | `.agents/skills` |
-| Pi | → skills | `.pi/prompts` | `.agents/skills` |
-| Cline | → skills | → skills | `.cline/skills` |
-| Grok Build (terminal) | → skills | → skills | `.grok/skills` |
-| Amp, Goose, Zed, Crush, Mistral Vibe | → skills | → skills | `.agents/skills` |
 
-Non pris en charge : Aider et Continue (ni skills ni agents documentés), Roo Code (abandonné).
+Rico prenait en charge une vingtaine d'outils jusqu'à la version 0.1.4. Il garde maintenant ces quatre-là, pour vérifier chacun correctement. Un projet installé pour un autre outil en est prévenu par `rico update`, qui retire ce que Rico avait installé pour lui ; `rico tool` passe le projet sur l'un des quatre. Pour rester sur l'ancien outil, gardez la version 0.1.4 : `npm install -g rico-agent@0.1.4`.
 
 ## Modèles
 
@@ -71,15 +57,11 @@ rico provider gpt        # change whose models run the agents: claude, gpt, gemi
 
 `rico tool` enregistre d'abord le dossier du projet dans `~/rico-backup-<project>-<old tool>-<date>.tgz`, puis retire du dépôt les liens de l'ancien outil, demande les modèles du nouveau et l'installe. Vos agents, vos règles, votre mémoire et vos tickets ne bougent pas : ils sont dans `.rico/`, partagé par tous les outils. Les modèles que vous aviez choisis pour l'ancien outil restent enregistrés : si vous y revenez, vous les retrouvez. Vos propres fichiers dans le dossier de l'ancien outil ne sont jamais touchés. Lancez ensuite `rico connect` si votre hébergeur de code, vos tickets ou votre outil de design passent par des serveurs MCP : ils se règlent outil par outil.
 
-`rico provider` sert aux outils dont les modèles viennent de vos propres fournisseurs (OpenCode, Kilo Code, GitHub Copilot) : il règle les trois niveaux sur les modèles de ce fournisseur, et tous les agents suivent. Un outil qui a ses propres modèles, comme Claude Code ou Codex, n'a pas de fournisseur à choisir : changez plutôt d'outil.
+`rico provider` sert à l'outil dont les modèles viennent de vos propres fournisseurs, OpenCode : il règle les trois niveaux sur les modèles de ce fournisseur, et tous les agents suivent. Un outil qui a ses propres modèles, comme Claude Code ou Codex, n'a pas de fournisseur à choisir : changez plutôt d'outil.
 
-Rico a une liste de modèles pour Claude Code, Codex, Cursor, Gemini CLI, Devin, Junie, Qwen Code, Factory Droid et Augment. Dans les autres outils, les agents utilisent le modèle de votre session, sauf si vous en nommez un avec `rico set`.
+Rico a une liste de modèles pour Claude Code et Codex. Dans Antigravity, chaque rôle est un skill et utilise le modèle de votre session.
 
-**GitHub Copilot** donne accès aux modèles de plusieurs éditeurs. `rico install` demande donc lesquels vos agents utilisent : Claude, GPT, Gemini, ou Grok, Kimi et MAI Code. Choisissez-en un, puis gardez ou changez le modèle proposé pour chaque niveau de travail. Ou gardez le modèle de votre session. Changez à tout moment avec `rico models choose`.
-
-**Kilo Code** fonctionne comme OpenCode, avec un choix de plus : les modèles de la Kilo Gateway, ou ceux d'un fournisseur dont vous avez une clé.
-
-**OpenCode** est aussi un cas à part : ses modèles viennent des fournisseurs que vous avez configurés. `rico install` demande donc lesquels sont derrière.
+**OpenCode** est un cas à part : ses modèles viennent des fournisseurs que vous avez configurés. `rico install` demande donc lesquels sont derrière.
 
 | Réponse | Ce que les agents utilisent |
 |---|---|
@@ -93,15 +75,11 @@ Certains agents, comme le relecteur, ne doivent jamais modifier votre code. La f
 
 | Garanti par | Outils |
 |---|---|
-| Un vrai réglage de l'outil | Cursor, Factory Droid, OpenCode (permissions) |
-| Les outils d'écriture de fichiers sont retirés | Claude Code, Kilo Code, Junie, Qwen Code, Augment, Gemini CLI |
-| Une simple consigne dans le prompt | Codex, Copilot, Devin, Kiro, et les outils où les agents sont des skills |
+| Un vrai réglage de l'outil | OpenCode (permissions) |
+| Les outils d'écriture de fichiers sont retirés | Claude Code |
+| Une simple consigne dans le prompt | Codex, et Antigravity, où les agents sont des skills |
 
 Dans le dernier groupe, gardez actives les demandes de confirmation de votre outil.
-
-## Ajouter un outil
-
-Un outil est une entrée de `config/tools.json`. Quand il lit des agents en Markdown avec un en-tête YAML, l'ajouter ne demande aucun code : voir [CONTRIBUTING](../CONTRIBUTING.md).
 
 ---
 

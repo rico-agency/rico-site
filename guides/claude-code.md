@@ -59,6 +59,6 @@ A ticket can be a key from Jira, Linear or GitHub issues, or a plain sentence. L
 
 ## Use another tool too
 
-The same agents and commands also install in [OpenCode](guides/opencode.md), [Codex](guides/codex.md) and [about twenty other AI tools](../docs/ai-tools.md). `rico tool opencode` switches a project to another tool without losing its notes, rules or tickets.
+The same agents and commands also install in [OpenCode](guides/opencode.md), [Codex](guides/codex.md) and [Antigravity](guides/antigravity.md). `rico tool opencode` switches a project to another tool without losing its notes, rules or tickets.
 
 To go further: [how Rico works](../docs/how-it-works.md), [every command in detail](../docs/commands.md), or [Spec Driven Development with AI agents](guides/spec-driven-development.md).

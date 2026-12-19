@@ -8,7 +8,7 @@
 
 Vous donnez un ticket. Les agents de Rico l'analysent, écrivent un plan, le codent étape par étape, relisent le code, le testent et préparent la pull request. Vous validez à chaque arrêt : rien n'est commité, poussé ni publié sans votre accord.
 
-Rico fonctionne avec Claude Code, OpenCode, Codex et [une vingtaine d'autres outils d'IA](docs/ai-tools.md). Il n'ajoute à votre dépôt rien que votre équipe puisse voir.
+Rico fonctionne avec [quatre outils d'IA](docs/ai-tools.md) : Claude Code, OpenCode, Codex et Antigravity. Il n'ajoute à votre dépôt rien que votre équipe puisse voir.
 
 ## Installation
 
