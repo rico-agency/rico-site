@@ -18,7 +18,8 @@ Un `<ticket>` est une clé de votre outil de tickets (`PROJ-123`) ou une phrase.
 
 Le parcours complet, du ticket à la pull request.
 
-1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. **Arrêt : vous validez le plan.**
+0. **Estimation.** Avant qu'aucun agent ne tourne, Rico évalue la taille du ticket à partir de son texte et d'un rapide coup d'œil à ce qu'il touche, puis propose un parcours (`/rico-quick` pour un petit, le plan complet, ou d'abord un affinage pour un gros ou un flou) et l'effort avec lequel les agents travailleront. **Arrêt : vous choisissez.**
+1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. Le relecteur, qui ne l'a pas écrit, le vérifie point par point : chaque règle a son étape, l'ordre tient, les décisions d'architecture sont respectées, les tests sont prévus. **Arrêt : vous validez le plan, avec ce verdict sous les yeux.**
 2. **Code.** Vous choisissez comment :
    - `step` : une étape à la fois. **Arrêt après chaque étape : vous validez le commit.**
    - `auto` : toutes les étapes à la suite, avec des commits locaux. Il s'arrête au premier problème et ne fait jamais de push.
@@ -43,7 +44,7 @@ Si la correction grossit (un fichier hors du plan, une deuxième partie du code,
 
 Les deux moitiés de `/rico-build`, quand vous les voulez séparées.
 
-- `/rico-plan` écrit l'analyse et le plan. Rien n'est codé.
+- `/rico-plan` écrit l'analyse et le plan, et fait vérifier le plan par le relecteur. Rien n'est codé.
 - `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un. Sur la branche principale, il propose d'abord la branche du ticket.
 
 ## Avant le code
