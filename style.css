@@ -127,7 +127,7 @@ article blockquote { margin: 20px 0; padding: 4px 18px; border-left: 3px solid v
 .pager span { display: block; font: .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 400; }
 
 footer { margin-top: 40px; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%); }
-.foot { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1fr; gap: 40px; padding-top: 56px; padding-bottom: 28px; }
+.foot { display: grid; grid-template-columns: 1.5fr .8fr 1.1fr 1.2fr .8fr; gap: 32px; padding-top: 56px; padding-bottom: 28px; }
 .foot .about p { color: var(--muted); max-width: 26em; margin: 14px 0 20px; }
 .foot .about .install { max-width: 340px; background: var(--bg); }
 .foot .brand { font-size: 1.15rem; }
@@ -160,3 +160,6 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); background: linear
   .brand img { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.grid.guides { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+.doc .grid.guides .card h3 { margin: 0 0 6px; }

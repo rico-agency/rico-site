@@ -24,6 +24,10 @@ SITE = "https://rico-agent.com/"  # the public address: canonical links, sitemap
 DOCS = ["how-it-works", "commands", "spec-driven-development", "ai-tools", "cli"]
 LANGS = {"en": "", "fr": "fr/"}  # language -> its folder in the site
 ROLES = ["po", "analyst", "architect", "dev", "dev-assistant", "reviewer", "qa", "publisher", "retro"]  # left to right in assets/roles.svg
+# The guides: one page per question people type in a search engine ("Rico for Claude Code"…). Written here, in guides/<name>.md
+# and fr/guides/<name>.md, with three header lines (title, description, nav) before the text. Check them when Rico changes.
+GUIDES = ["claude-code", "opencode", "codex", "antigravity", "spec-driven-development"]
+GUIDE_ROLE = {"claude-code": "dev", "opencode": "architect", "codex": "reviewer", "antigravity": "qa", "spec-driven-development": "po"}
 DOC_ROLE = {"how-it-works": "architect", "commands": "dev", "spec-driven-development": "po", "ai-tools": "dev-assistant", "cli": "analyst"}
 
 T = {  # every sentence the site adds to what the README and the docs say
@@ -57,6 +61,7 @@ T = {  # every sentence the site adds to what the README and the docs say
                         "Every skill, by moment.", 'You type them in your AI tool, in the repository where you ran <code>rico install</code>. Each one stops and asks: "Validate", "Correct" or "Stop". <a href="{L}docs/commands/">Each skill in detail</a>.'),
         "commands_page": ("The rico command line · Rico", "The rico command in the terminal: install, update, status, integrations, way of working, AI tool, models, uninstall.",
                           "The <code>rico</code> command.", 'You type these in your terminal. They install Rico, keep it up to date and change its settings; the work on tickets happens in your AI tool, with the <a href="{L}skills/">skills</a>. <a href="{L}docs/cli/">All commands and options</a>.'),
+        "guides": "Guides", "more_guides": "Other guides", "guide_install": "Install Rico",
         "docs": "Docs", "docs_suffix": "Rico docs", "prev": "Previous", "next": "Next",
         "about": {
             "how-it-works": "Where Rico keeps its files, how it builds its agents for each AI tool, and why your repository stays clean.",
@@ -106,6 +111,7 @@ T = {  # every sentence the site adds to what the README and the docs say
                         "Tous les skills, par moment.", 'Vous les tapez dans votre outil IA, dans le dépôt où vous avez lancé <code>rico install</code>. Chacun s\'arrête et demande : « Valider », « Corriger » ou « Arrêter ». <a href="{L}docs/commands/">Chaque skill en détail</a>.'),
         "commands_page": ("La commande rico du terminal · Rico", "La commande rico dans le terminal : installer, mettre à jour, état, intégrations, façon de travailler, outil IA, modèles, désinstaller.",
                           "La commande <code>rico</code>.", 'Vous les tapez dans votre terminal. Elles installent Rico, le tiennent à jour et changent ses réglages ; le travail sur les tickets se fait dans votre outil IA, avec les <a href="{L}skills/">skills</a>. <a href="{L}docs/cli/">Toutes les commandes et options</a>.'),
+        "guides": "Guides", "more_guides": "Autres guides", "guide_install": "Installer Rico",
         "docs": "Docs", "docs_suffix": "Docs Rico", "prev": "Précédent", "next": "Suivant",
         "about": {
             "how-it-works": "Où Rico range ses fichiers, comment il construit ses agents pour chaque outil IA, et pourquoi votre dépôt reste propre.",
@@ -157,6 +163,8 @@ def link(target, L):
     path, _, anchor = target.partition("#")
     name = Path(path).name
     anchor = "#" + anchor if anchor else ""
+    if path.startswith("guides/") and name[:-3] in GUIDES:
+        return f"{L}{name[:-3]}/{anchor}"
     if name.endswith(".md") and name[:-3] in DOCS:
         return f"{L}docs/{name[:-3]}/{anchor}"
     if name == "README.md":
@@ -266,6 +274,11 @@ class Site:
         self.readme = dict(zip([title for title, _ in sections((ROOT / "README.md").read_text())], [body for _, body in sections(own("README.md"))]))
         self.docs = {name: own(f"docs/{name}.md") for name in DOCS}
         self.titles = {name: re.search(r"^# (.*)$", text, re.M).group(1) for name, text in self.docs.items()}
+        self.guides = {}
+        for name in GUIDES:
+            f = HERE / ("" if lang == "en" else lang) / "guides" / f"{name}.md"
+            head, _, text = (f if f.exists() else HERE / "guides" / f"{name}.md").read_text().partition("\n\n")
+            self.guides[name] = dict(line.split(": ", 1) for line in head.splitlines()) | {"text": text}
 
     def page(self, path, title, description, body, here="", ld=()):
         t, depth = self.t, (LANGS[self.lang] + path).count("/")
@@ -336,6 +349,8 @@ class Site:
       <a href="{L}skills/">{t["nav"][0]}</a><a href="{L}commands/">{t["nav"][1]}</a><a href="{L}#faq">{t["faq_head"][0]}</a><a href="{L}#install">{t["nav"][3]}</a></div>
     <div class="col"><p class="h">{t["foot"][1]}</p>
       {"".join(f'<a href="{L}docs/{n}/">{inline(self.titles[n], L)}</a>' for n in DOCS)}</div>
+    <div class="col"><p class="h">{t["guides"]}</p>
+      {"".join(f'<a href="{L}{n}/">{e(g["nav"])}</a>' for n, g in self.guides.items())}</div>
     <div class="col"><p class="h">{t["foot"][2]}</p>
       <a href="{REPO}">GitHub</a><a href="{NPM}">npm</a><a href="{REPO}/blob/master/CHANGELOG.md">{t["foot"][3]}</a><a href="{REPO}/blob/master/LICENSE">{t["foot"][4]}</a><a href="{REPO}/issues">{t["report"]}</a></div>
   </div>
@@ -521,10 +536,27 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
         (self.out / "docs/index.html").write_text('<!doctype html><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=how-it-works/"><a href="how-it-works/">Docs</a>')
 
 
-def last_changed(*files):
-    """Date (YYYY-MM-DD) of the last commit that touched one of these files of the Rico repository; "" when git cannot say."""
+    def guide_pages(self):
+        t, L = self.t, "../"
+        root = L + "../" * LANGS[self.lang].count("/")
+        for name, g in self.guides.items():
+            title, _, rest = g["text"].partition("\n")
+            head = plain(title.lstrip("# "))
+            others = "".join(f'<a class="card" href="{L}{n}/"><h3>{html.escape(o["nav"])}</h3><p>{html.escape(o["description"])}</p></a>'
+                             for n, o in self.guides.items() if n != name)
+            body = (f'<main class="wrap doc"><article><div class="dochead">{char(GUIDE_ROLE[name], root, "char lg")}<h1>{inline(title.lstrip("# "), L)}</h1></div>'
+                    f'{markdown(rest, L, root)}<h2 id="install">{t["guide_install"]}</h2>{self.install_box()}'
+                    f'<h2>{t["more_guides"]}</h2><div class="grid guides">{others}</div></article></main>')
+            self.write(f"{name}/", g["title"], g["description"], body, "", [
+                self.crumbs(("Rico", ""), (g["nav"], f"{name}/")),
+                {"@context": "https://schema.org", "@type": "TechArticle", "headline": head, "description": g["description"], "url": f"{SITE}{LANGS[self.lang]}{name}/",
+                 "inLanguage": self.lang, "isPartOf": {"@type": "WebSite", "name": "Rico", "url": SITE}, "about": {"@type": "SoftwareApplication", "name": "Rico"}}])
+
+
+def last_changed(*files, repo=None):
+    """Date (YYYY-MM-DD) of the last commit that touched one of these files (of the Rico repository, or of `repo`); "" when git cannot say."""
     try:
-        out = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", *files], capture_output=True, text=True, timeout=30).stdout.strip()
+        out = subprocess.run(["git", "-C", str(repo or ROOT), "log", "-1", "--format=%cs", "--", *files], capture_output=True, text=True, timeout=30).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return ""
     return out if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out) else ""
@@ -558,10 +590,12 @@ def build(out):
         site.home(tools)
         site.lists()
         site.doc_pages()
+        site.guide_pages()
 
-    paths = ["", "skills/", "commands/"] + [f"docs/{n}/" for n in DOCS]
+    paths = ["", "skills/", "commands/"] + [f"docs/{n}/" for n in DOCS] + [f"{n}/" for n in GUIDES]
     alt = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{SITE}{folder}{p}"/>' for lang, folder in LANGS.items())
     dates = {p: last_changed(f"docs/{p.split('/')[1]}.md" if p.startswith("docs/") else "README.md") for p in paths}  # the page follows its source
+    dates.update({f"{n}/": last_changed(f"guides/{n}.md", f"fr/guides/{n}.md", repo=HERE) for n in GUIDES})
     lastmod = lambda p: f"<lastmod>{dates[p]}</lastmod>" if dates[p] else ""
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                      + "".join(f"  <url><loc>{SITE}{folder}{p}</loc>{lastmod(p)}{alt(p)}</url>\n" for folder in LANGS.values() for p in paths) + "</urlset>\n")
@@ -575,11 +609,14 @@ def build(out):
 
 > {en.t["tagline"]} You give a ticket: Rico's agents analyze it, write a plan, code it step by step, review the code, test it and prepare the pull request. You validate at each stop: nothing is committed, pushed or published without your yes.
 
-Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npm install -g rico-agent`, then `rico install` in a git repository. It needs macOS or Linux, Python 3.9 or later and git. It works with Claude Code, OpenCode, Codex and about twenty other AI tools. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
+Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npm install -g rico-agent`, then `rico install` in a git repository. It needs macOS, Linux or Windows, Python 3.9 or later and git. It works with Claude Code, OpenCode, Codex and about twenty other AI tools. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
 
 ## Docs
 
 """ + "".join(f"- [{plain(en.titles[n])}]({SITE}docs/{n}.md): {en.t['about'][n]}\n" for n in DOCS) + f"""
+## Guides
+
+""" + "".join(f"- [{g['nav']}]({SITE}{n}/): {g['description']}\n" for n, g in en.guides.items()) + f"""
 ## Skills (typed in the AI tool)
 
 {skills}
