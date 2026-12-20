@@ -1,14 +1,18 @@
-<p align="center"><img src="assets/logo.svg" alt="Rico, a penguin with a walkie-talkie" width="180"></p>
+<p align="center"><img src="assets/logo.svg" alt="Rico, un pingouin avec un talkie-walkie" width="180"></p>
 
 # Rico 🐧
 
-<p align="center"><a href="https://www.npmjs.com/package/rico-agent"><img src="https://img.shields.io/npm/v/rico-agent?label=npm&color=cb3837" alt="npm version"></a> <a href="LICENSE"><img src="https://img.shields.io/npm/l/rico-agent?color=blue" alt="MIT license"></a></p>
+<p align="center"><a href="https://www.npmjs.com/package/rico-agent"><img src="https://img.shields.io/npm/v/rico-agent?label=npm&color=cb3837" alt="npm version"></a> <a href="LICENSE"><img src="https://img.shields.io/npm/l/rico-agent?color=blue" alt="Licence MIT"></a></p>
+
+<p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
 **Une équipe d'agents IA pour vos tickets, dans l'outil d'IA que vous utilisez déjà.**
 
 Vous donnez un ticket. Les agents de Rico l'analysent, écrivent un plan, le codent étape par étape, relisent le code, le testent et préparent la pull request. Vous validez à chaque arrêt : rien n'est commité, poussé ni publié sans votre accord.
 
 Rico fonctionne avec [quatre outils d'IA](docs/ai-tools.md) : Claude Code, OpenCode, Codex et Antigravity. Il n'ajoute à votre dépôt rien que votre équipe puisse voir.
+
+<p align="center"><img src="assets/rico-demo.gif" alt="Terminal : rico install dans un dépôt git, les skills de Rico apparaissent dans .claude, et git status reste propre" width="760"></p>
 
 ## Installation
 
@@ -132,7 +136,7 @@ Mettez à jour Rico lui-même avec `npm update -g rico-agent`, puis `rico update
 
 ## État
 
-**Version 0.1.0, encore jeune.** La commande `rico` est couverte par des tests automatisés. Les agents n'ont pas encore tourné sur assez de vrais tickets pour que leur comportement soit considéré comme éprouvé : attendez-vous à des imperfections, et merci de [les signaler](https://github.com/rico-agency/rico-agent/issues).
+**Encore jeune.** La commande `rico` est couverte par des tests automatisés. Les agents n'ont pas encore tourné sur assez de vrais tickets pour que leur comportement soit considéré comme éprouvé : attendez-vous à des imperfections, et merci de [les signaler](https://github.com/rico-agency/rico-agent/issues).
 
 Claude Code, OpenCode et Codex sont les outils de référence. Antigravity est écrit d'après sa documentation et n'a pas encore été exécuté : la première fois, suivez la courte liste de vérifications de [docs/ai-tools.md](docs/ai-tools.md).
 
