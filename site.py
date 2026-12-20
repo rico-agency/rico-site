@@ -55,9 +55,9 @@ T = {  # every sentence the site adds to what the README and the docs say
         "crew": ("The agents", "Each agent has one job.", "The skills call them for you, and a badge in the terminal shows who is working.", "The agents of Rico, from the product owner to the retrospective"),
         "two": ("Two ways of working", "The ticket leads, or the spec does.", 'You choose at <code>rico install</code>, and change with <code>rico mode</code>. <a href="{L}docs/spec-driven-development/">More</a>.'),
         "faq_head": ("Questions", "What people ask first."),
-        "install": ("Install", "Two commands, then <code>/rico-init</code>.",
-                    "You need macOS, Linux or Windows, Python 3.9 or later, git, and at least one AI tool. Then run <code>rico install</code> in the git repository of your project. Nothing is written before the final confirmation.",
-                    "To remove everything: <code>rico uninstall</code>."),
+        "install": ("Install", "One command, then <code>/rico-init</code>.",
+                    "You need macOS, Linux or Windows, Node, Python 3.9 or later, git, and at least one AI tool. Run it in the git repository of your project. Nothing is written before the final confirmation.",
+                    "To remove everything: <code>npx rico-agent uninstall</code>. To keep a <code>rico</code> command: <code>npm install -g rico-agent</code>."),
         "skills_page": ("Rico skills: the slash commands for your AI tool", "Every skill of Rico, by moment: before the code, the ticket, the pull request. Each one stops and asks before anything is committed or pushed.",
                         "Every skill, by moment.", 'You type them in your AI tool, in the repository where you ran <code>rico install</code>. Each one stops and asks: "Validate", "Correct" or "Stop". <a href="{L}docs/commands/">Each skill in detail</a>.'),
         "commands_page": ("The rico command line · Rico", "The rico command in the terminal: install, update, status, integrations, way of working, AI tool, models, uninstall.",
@@ -76,7 +76,7 @@ T = {  # every sentence the site adds to what the README and the docs say
             ("Which AI tools does Rico work with?", "Four: Claude Code, OpenCode, Codex and Antigravity. The first three are the reference tools, the ones Rico is checked against. Antigravity is written from its documentation and not yet run."),
             ("Does Rico change my repository?", "No. Rico's files live in ~/.rico/, outside git. Your repository only gets links, hidden from git on your machine, so git status does not change and your team sees nothing. The one exception is Spec Driven Development, where the specs are committed after your validation."),
             ("Can Rico commit, push or open a pull request on its own?", "No. Commits, pushes, pull requests and comments all wait for your \"Validate\". Rico never installs a tool for you, never logs in and never stores a token."),
-            ("How do I install Rico?", "Run npm install -g rico-agent, then rico install in the git repository of your project. You need macOS, Linux or Windows, Python 3.9 or later, git and at least one AI tool. On Windows, turn on Developer Mode first."),
+            ("How do I install Rico?", "Run npx rico-agent install in the git repository of your project. You need macOS, Linux or Windows, Python 3.9 or later, git and at least one AI tool. On Windows, turn on Developer Mode first."),
             ("Is Rico free?", "Yes. Rico is free and open source under the MIT license. It runs inside the AI tool you already have, with the models you choose."),
             ("What is the difference between the Agentic workflow and Spec Driven Development?", "In the Agentic workflow the ticket is the source, and plans and analyses are working files thrown away after delivery. In Spec Driven Development a written spec in your repository is the source of truth, and every line of code traces back to one of its requirements."),
             ("How do I remove Rico?", "Run rico uninstall. Your project notes in ~/.rico/ are kept."),
@@ -106,9 +106,9 @@ T = {  # every sentence the site adds to what the README and the docs say
         "crew": ("Les agents", "Chaque agent a un seul métier.", "Les skills les appellent pour vous, et un badge dans le terminal montre qui travaille.", "Les agents de Rico, du product owner à la rétrospective"),
         "two": ("Deux façons de travailler", "Le ticket mène, ou la spec.", 'Vous choisissez à <code>rico install</code>, et vous changez avec <code>rico mode</code>. <a href="{L}docs/spec-driven-development/">En savoir plus</a>.'),
         "faq_head": ("Questions", "Ce qu'on demande en premier."),
-        "install": ("Installer", "Deux commandes, puis <code>/rico-init</code>.",
-                    "Il faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git, et au moins un outil IA. Lancez ensuite <code>rico install</code> dans le dépôt git de votre projet. Rien n'est écrit avant la confirmation finale.",
-                    "Pour tout retirer : <code>rico uninstall</code>."),
+        "install": ("Installer", "Une commande, puis <code>/rico-init</code>.",
+                    "Il faut macOS, Linux ou Windows, Node, Python 3.9 ou plus récent, git, et au moins un outil IA. Lancez-la dans le dépôt git de votre projet. Rien n'est écrit avant la confirmation finale.",
+                    "Pour tout retirer : <code>npx rico-agent uninstall</code>. Pour garder une commande <code>rico</code> : <code>npm install -g rico-agent</code>."),
         "skills_page": ("Skills Rico : les commandes de votre outil IA", "Tous les skills de Rico, par moment : avant le code, le ticket, la pull request. Chacun s'arrête et demande avant tout commit ou push.",
                         "Tous les skills, par moment.", 'Vous les tapez dans votre outil IA, dans le dépôt où vous avez lancé <code>rico install</code>. Chacun s\'arrête et demande : « Valider », « Corriger » ou « Arrêter ». <a href="{L}docs/commands/">Chaque skill en détail</a>.'),
         "commands_page": ("La commande rico du terminal · Rico", "La commande rico dans le terminal : installer, mettre à jour, état, intégrations, façon de travailler, outil IA, modèles, désinstaller.",
@@ -127,7 +127,7 @@ T = {  # every sentence the site adds to what the README and the docs say
             ("Avec quels outils IA Rico fonctionne-t-il ?", "Quatre : Claude Code, OpenCode, Codex et Antigravity. Les trois premiers sont les outils de référence, ceux avec lesquels Rico est vérifié. Antigravity est écrit d'après sa documentation et pas encore essayé."),
             ("Rico modifie-t-il mon dépôt ?", "Non. Les fichiers de Rico sont dans ~/.rico/, hors de git. Votre dépôt ne reçoit que des liens, cachés de git sur votre machine : git status ne change pas et votre équipe ne voit rien. Seule exception, le Spec Driven Development, où les specs sont commitées après votre validation."),
             ("Rico peut-il commiter, pousser ou ouvrir une pull request tout seul ?", "Non. Les commits, les push, les pull requests et les commentaires attendent tous votre « Valider ». Rico n'installe jamais d'outil à votre place, ne se connecte jamais et ne garde aucun jeton."),
-            ("Comment installer Rico ?", "Lancez npm install -g rico-agent, puis rico install dans le dépôt git de votre projet. Il faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git et au moins un outil IA. Sous Windows, activez d'abord le Mode développeur."),
+            ("Comment installer Rico ?", "Lancez npx rico-agent install dans le dépôt git de votre projet. Il faut macOS, Linux ou Windows, Python 3.9 ou plus récent, git et au moins un outil IA. Sous Windows, activez d'abord le Mode développeur."),
             ("Rico est-il gratuit ?", "Oui. Rico est gratuit et open source, sous licence MIT. Il tourne dans l'outil IA que vous avez déjà, avec les modèles que vous choisissez."),
             ("Quelle différence entre l'Agentic workflow et le Spec Driven Development ?", "Dans l'Agentic workflow, le ticket est la source : les plans et les analyses sont des fichiers de travail, jetés après la livraison. Dans le Spec Driven Development, une spec écrite dans votre dépôt est la source de vérité, et chaque ligne de code remonte à l'une de ses exigences."),
             ("Comment retirer Rico ?", "Lancez rico uninstall. Vos notes de projet dans ~/.rico/ sont conservées."),
@@ -353,7 +353,7 @@ class Site:
     <div class="about">
       <a class="brand" href="{L}"><img src="{root}assets/avatar.svg" alt=""> Rico</a>
       <p>{e(t["tagline"])}</p>
-      <div class="install"><code>npm install -g rico-agent</code><button type="button" data-copy="npm install -g rico-agent">{t["copy"]}</button></div>
+      <div class="install"><code>npx rico-agent install</code><button type="button" data-copy="npx rico-agent install">{t["copy"]}</button></div>
     </div>
     <div class="col"><p class="h">{t["foot"][0]}</p>
       <a href="{L}skills/">{t["nav"][0]}</a><a href="{L}commands/">{t["nav"][1]}</a><a href="{L}#faq">{t["faq_head"][0]}</a><a href="{L}#install">{t["nav"][3]}</a></div>
@@ -417,7 +417,7 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(self.page(path, *args, **kwargs))
 
-    def install_box(self, command="npm install -g rico-agent"):
+    def install_box(self, command="npx rico-agent install"):
         return f'<div class="install"><code>{command}</code><button type="button" data-copy="{command}">{self.t["copy"]}</button></div>'
 
     def crumbs(self, *steps):
@@ -449,7 +449,7 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
         gates = "".join(f'<div class="gate{" now" if k == 1 else ""}">{char(r, root, "char sm")}<div class="t"><strong>{name}</strong><span>{what}</span></div>'
                         f'<span class="tag {("ok", "you", "wait", "wait")[k]}">{tag}</span></div>'
                         for k, (r, (name, what, tag)) in enumerate(zip(("analyst", "dev", "reviewer", "publisher"), t["gates"])))
-        codes = (("/rico-discover", "/rico-design", "/rico-refinement"), ("/rico-build", "/rico-quick", "/rico-review"), ("/rico-acceptance-testing", "/rico-pr", "/rico-feedback"))
+        codes = (("/rico-discover", "/rico-design", "/rico-refinement"), ("/rico-build", "/rico-quick", "/rico-review"), ("/rico-acceptance-testing", "/rico-pr"))
         steps = "".join(f'<div class="card">{char(r, root, "char lg")}<span class="n">0{k + 1}</span><h3>{name}</h3><p>{what}</p>{"".join(f"<code>{c}</code>" for c in codes[k])}</div>'
                         for k, (r, (name, what)) in enumerate(zip(("po", "dev", "publisher"), t["steps"])))
         fill = lambda s: s.replace("{L}", L)
@@ -657,7 +657,7 @@ def build(out):
 
 > {en.t["tagline"]} You give a ticket: Rico's agents analyze it, write a plan, code it step by step, review the code, test it and prepare the pull request. You validate at each stop: nothing is committed, pushed or published without your yes.
 
-Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npm install -g rico-agent`, then `rico install` in a git repository. It needs macOS, Linux or Windows, Python 3.9 or later and git. It works with four AI tools: Claude Code, OpenCode, Codex and Antigravity. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
+Rico is a free, open source (MIT) command-line tool, version {VERSION}. Install: `npx rico-agent install` in a git repository (or `npm install -g rico-agent`, then `rico install`). It needs macOS, Linux or Windows, Python 3.9 or later and git. It works with four AI tools: Claude Code, OpenCode, Codex and Antigravity. Its files live in `~/.rico/`, outside git. This site also exists in French, under {SITE}fr/.
 
 ## Docs
 

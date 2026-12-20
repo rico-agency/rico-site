@@ -25,17 +25,15 @@ Le reste de la documentation écrit `/rico-build` : dans Antigravity, utilisez l
 
 ## Installer
 
-Il vous faut Antigravity, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+Il vous faut Antigravity, Node, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+
+Dans le dépôt git de votre projet :
 
 ```sh
-npm install -g rico-agent
+npx rico-agent install
 ```
 
-Puis, dans le dépôt git de votre projet :
-
-```sh
-rico install
-```
+Les autres commandes `rico` de cette page se lancent de la même façon, sous la forme `npx rico-agent <commande>`. Pour taper `rico <commande>` à la place, installez-le une fois : `npm install -g rico-agent`.
 
 Choisissez Antigravity quand Rico demande votre outil d'IA. Rico vous prévient qu'il n'a pas encore été essayé. Rien n'est écrit avant la confirmation finale.
 

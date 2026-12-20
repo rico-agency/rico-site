@@ -19,17 +19,15 @@ Codex n'a pas de commandes slash personnalisées : chaque commande de Rico est d
 
 ## Installer
 
-Il vous faut Codex, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+Il vous faut Codex, Node, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+
+Dans le dépôt git de votre projet :
 
 ```sh
-npm install -g rico-agent
+npx rico-agent install
 ```
 
-Puis, dans le dépôt git de votre projet :
-
-```sh
-rico install
-```
+Les autres commandes `rico` de cette page se lancent de la même façon, sous la forme `npx rico-agent <commande>`. Pour taper `rico <commande>` à la place, installez-le une fois : `npm install -g rico-agent`.
 
 Choisissez Codex quand Rico demande votre outil d'IA. Rien n'est écrit avant la confirmation finale.
 

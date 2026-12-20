@@ -105,19 +105,13 @@ Teste ce qui a été construit par rapport au ticket. Le qa propose les cas, pui
 
 ### `/rico-pr`
 
-Le publisher écrit le titre et la description, en suivant le modèle de votre projet.
+Tout ce qui tourne autour d'une pull request, avec le publisher. Rico regarde la pull request de la branche et dit quel parcours il prend ; une instruction le choisit à sa place : `/rico-pr description`, `/rico-pr feedback`, `/rico-pr review 123`, `/rico-pr follow 123`.
 
-- **Arrêt : faire le push ?** Les vérifications passent d'abord. Jamais de push forcé.
-- **Arrêt : créer ou mettre à jour la pull request ?**
-
-Si vous corrigez la structure de la description, Rico propose de l'enregistrer comme modèle.
-
-### `/rico-feedback`
-
-Pour les commentaires d'une pull request.
-
-- **Vous êtes l'auteur.** Pour chaque commentaire, l'analyste propose une correction, ou une réponse quand il en faut une. Vous validez, corrigez, passez ou arrêtez. Les corrections sont codées, commitées, puis poussées. Un fil appartient au relecteur : Rico ne le résout jamais et ne répond jamais « Fait ».
-- **Vous êtes le relecteur.** Le relecteur lit le code et propose un commentaire simple par constat. Vous les validez un par un, puis la revue est publiée.
+- **Pas encore de pull request.** Le publisher écrit le titre et la description, en suivant le modèle de votre projet. Si vous corrigez la structure de la description, Rico propose de l'enregistrer comme modèle.
+  - **Arrêt : faire le push ?** Les vérifications passent d'abord. Jamais de push forcé.
+  - **Arrêt : créer ou mettre à jour la pull request ?**
+- **Votre pull request a des commentaires.** Pour chaque commentaire, l'analyste propose une correction, ou une réponse quand il en faut une. Vous validez, corrigez, passez ou arrêtez. Les corrections sont codées, commitées, puis poussées. Un fil appartient au relecteur : Rico ne le résout jamais et ne répond jamais « Fait ».
+- **La pull request de quelqu'un d'autre.** Le relecteur lit le code et propose un commentaire simple par constat. Vous les validez un par un, puis la revue est publiée. Relancez-la plus tard pour suivre votre revue : ce qui est corrigé, ce qui manque encore.
 
 ## Garder le projet en bon état
 

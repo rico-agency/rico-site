@@ -50,8 +50,7 @@ Un ticket peut être une clé de votre outil de tickets (Jira, Linear, GitHub is
 | `/rico-build <ticket>` | Traiter un ticket du début à la fin. |
 | `/rico-quick <ticket or sentence>` | Faire vite une petite correction. Rico passe au parcours complet si elle grossit. |
 | `/rico-review` | Relire un diff, une branche ou une pull request. |
-| `/rico-pr` | Rédiger la pull request puis, avec votre accord, la pousser et l'ouvrir. |
-| `/rico-feedback` | Traiter les commentaires d'une pull request, comme auteur ou comme relecteur. |
+| `/rico-pr` | Rédiger la pull request puis, avec votre accord, la pousser et l'ouvrir ; ensuite, traiter ses commentaires. Sur la pull request de quelqu'un d'autre : la relire. |
 | `/rico-status` | Voir où en est un ticket. |
 | `/rico-help [question]` | Savoir quoi faire maintenant, ou quelle commande fait quelque chose. |
 

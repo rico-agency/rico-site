@@ -20,17 +20,15 @@ Tout est nommé `rico-<name>` : rien ne prend le nom d'une commande ou d'un agen
 
 ## Installer
 
-Il vous faut OpenCode, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+Il vous faut OpenCode, Node, Python 3.9 ou plus récent et git, sous macOS, Linux ou Windows.
+
+Dans le dépôt git de votre projet :
 
 ```sh
-npm install -g rico-agent
+npx rico-agent install
 ```
 
-Puis, dans le dépôt git de votre projet :
-
-```sh
-rico install
-```
+Les autres commandes `rico` de cette page se lancent de la même façon, sous la forme `npx rico-agent <commande>`. Pour taper `rico <commande>` à la place, installez-le une fois : `npm install -g rico-agent`.
 
 Choisissez OpenCode quand Rico demande votre outil d'IA. Rien n'est écrit avant la confirmation finale.
 

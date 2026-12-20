@@ -20,17 +20,15 @@ Everything is named `rico-<name>`, so nothing takes the name of a command Claude
 
 ## Install
 
-You need Claude Code, Python 3.9 or later and git, on macOS, Linux or Windows.
+You need Claude Code, Node, Python 3.9 or later and git, on macOS, Linux or Windows.
+
+In the git repository of your project:
 
 ```sh
-npm install -g rico-agent
+npx rico-agent install
 ```
 
-Then, in the git repository of your project:
-
-```sh
-rico install
-```
+The other `rico` commands of this page run the same way, as `npx rico-agent <command>`. To type `rico <command>` instead, install it once: `npm install -g rico-agent`.
 
 Choose Claude Code when Rico asks for your AI tool. Press Enter to keep the other defaults. Nothing is written before the final confirmation.
 
