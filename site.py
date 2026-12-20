@@ -33,7 +33,7 @@ DOC_ROLE = {"how-it-works": "architect", "commands": "dev", "spec-driven-develop
 T = {  # every sentence the site adds to what the README and the docs say
     "en": {
         "tagline": "A team of AI agents for your tickets, in the AI tool you already use.",
-        "title": "Rico: a team of AI agents for Claude Code, OpenCode and Codex",
+        "title": "Rico: a team of AI agents for Claude Code, OpenCode, Codex and Antigravity",
         "description": "Rico's agents analyze a ticket, plan it, code it step by step, review it and prepare the pull request, in the AI tool you already use. You validate at each stop.",
         "nav": ("Skills", "Commands", "Docs", "Install"), "github": "Rico on GitHub", "other": ("fr", "Français", "FR"),
         "theme": ("Theme: system", "Theme: light", "Theme: dark"),
@@ -48,6 +48,11 @@ T = {  # every sentence the site adds to what the README and the docs say
         "way": ("Not a prompt. A way of working.", "Your repository stays yours.",
                 'Rico works with <a href="{L}docs/ai-tools/">four AI tools</a>: Claude Code, OpenCode, Codex and Antigravity. It adds nothing to your repository that your team can see.'),
         "job": ("A team for the whole job", "From a vague idea to a pull request."),
+        "tools_home": ("Your AI tool", "Four tools, so that each one gets checked.", "The same agents and commands install in each of them. Pick yours for its guide.",
+                       {"claude-code": ("Reference", "Subagents and slash commands; each agent runs on its Claude model."),
+                        "opencode": ("Reference", "Agents and commands, on the models of the provider you choose."),
+                        "codex": ("Reference", "Agents in TOML and commands as skills; each agent runs on its GPT model."),
+                        "antigravity": ("Not yet run", "Each role becomes a skill. Written from its documentation: tell us what you find.")}),
         "steps": [("Before the code", "Frame the problem, describe the journeys, slice the work."), ("Do the ticket", "Analysis, plan, code step by step, review. A stop at each stage."),
                   ("Ship it", "Test against the ticket, write the pull request, handle the comments.")],
         "skills_home": ("The skills", "One skill per job. The agents do the work, and stop to ask.",
@@ -84,7 +89,7 @@ T = {  # every sentence the site adds to what the README and the docs say
     },
     "fr": {
         "tagline": "Une équipe d'agents IA pour vos tickets, dans l'outil IA que vous utilisez déjà.",
-        "title": "Rico : une équipe d'agents IA pour Claude Code, OpenCode et Codex",
+        "title": "Rico : une équipe d'agents IA pour Claude Code, OpenCode, Codex et Antigravity",
         "description": "Les agents de Rico analysent un ticket, le planifient, le codent étape par étape, relisent le code et préparent la pull request, dans l'outil IA que vous utilisez déjà. Vous validez à chaque arrêt.",
         "nav": ("Skills", "Commandes", "Docs", "Installer"), "github": "Rico sur GitHub", "other": ("en", "English", "EN"),
         "theme": ("Thème : système", "Thème : clair", "Thème : sombre"),
@@ -99,6 +104,11 @@ T = {  # every sentence the site adds to what the README and the docs say
         "way": ("Pas un prompt. Une façon de travailler.", "Votre dépôt reste le vôtre.",
                 'Rico fonctionne avec <a href="{L}docs/ai-tools/">quatre outils IA</a> : Claude Code, OpenCode, Codex et Antigravity. Il n\'ajoute à votre dépôt rien que votre équipe puisse voir.'),
         "job": ("Une équipe pour tout le travail", "D'une idée vague à la pull request."),
+        "tools_home": ("Votre outil IA", "Quatre outils, pour que chacun soit vérifié.", "Les mêmes agents et les mêmes commandes s'installent dans chacun. Choisissez le vôtre pour son guide.",
+                       {"claude-code": ("Référence", "Des sous-agents et des commandes slash ; chaque agent tourne sur son modèle Claude."),
+                        "opencode": ("Référence", "Des agents et des commandes, sur les modèles du fournisseur que vous choisissez."),
+                        "codex": ("Référence", "Des agents en TOML et des commandes sous forme de skills ; chaque agent tourne sur son modèle GPT."),
+                        "antigravity": ("Pas encore essayé", "Chaque rôle devient un skill. Écrit d'après sa documentation : dites-nous ce que vous constatez.")}),
         "steps": [("Avant le code", "Cadrer le problème, décrire les parcours, découper le travail."), ("Faire le ticket", "Analyse, plan, code étape par étape, revue. Un arrêt à chaque étape."),
                   ("Livrer", "Tester par rapport au ticket, écrire la pull request, traiter les commentaires.")],
         "skills_home": ("Les skills", "Un skill par besoin. Les agents font le travail, et s'arrêtent pour demander.",
@@ -453,6 +463,8 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
         steps = "".join(f'<div class="card">{char(r, root, "char lg")}<span class="n">0{k + 1}</span><h3>{name}</h3><p>{what}</p>{"".join(f"<code>{c}</code>" for c in codes[k])}</div>'
                         for k, (r, (name, what)) in enumerate(zip(("po", "dev", "publisher"), t["steps"])))
         fill = lambda s: s.replace("{L}", L)
+        tool_cards = "".join(f'<a class="card" href="{n}/"><span class="kind">{html.escape(kind)}</span><h3>{html.escape(self.guides[n]["nav"].split(" ", 2)[-1])}</h3><p>{html.escape(what)}</p></a>'
+                             for n, (kind, what) in t["tools_home"][3].items())
         body = f"""<main class="wrap">
 <div class="hero">
   <div>
@@ -473,6 +485,13 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
   <div class="stat"><b>{len(agents)}</b><span>{t["agents_job"]}</span></div>
   <div class="stat"><b>{tools}</b><span>{t["tools"]}</span></div>
 </div>
+
+<section>
+  <p class="eyebrow">{t["tools_home"][0]}</p>
+  <h2>{t["tools_home"][1]}</h2>
+  <p class="sub">{t["tools_home"][2]}</p>
+  <div class="grid tools">{tool_cards}</div>
+</section>
 
 <section>
   <p class="eyebrow">{t["way"][0]}</p>

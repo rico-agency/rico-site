@@ -134,7 +134,7 @@ Mettez à jour Rico lui-même avec `npm update -g rico-agent`, puis `rico update
 
 **Version 0.1.0, encore jeune.** La commande `rico` est couverte par des tests automatisés. Les agents n'ont pas encore tourné sur assez de vrais tickets pour que leur comportement soit considéré comme éprouvé : attendez-vous à des imperfections, et merci de [les signaler](https://github.com/rico-agency/rico-agent/issues).
 
-Claude Code, OpenCode et Codex sont les outils de référence. Les autres sont écrits d'après leur documentation et n'ont pas encore été exécutés : la première fois, suivez la courte liste de vérifications de [docs/ai-tools.md](docs/ai-tools.md).
+Claude Code, OpenCode et Codex sont les outils de référence. Antigravity est écrit d'après sa documentation et n'a pas encore été exécuté : la première fois, suivez la courte liste de vérifications de [docs/ai-tools.md](docs/ai-tools.md).
 
 ## En savoir plus
 
