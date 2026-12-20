@@ -1,5 +1,5 @@
 title: Rico pour Antigravity : des skills d'agents pour vos tickets
-description: Installez Rico dans Antigravity : des skills qui analysent un ticket, le planifient, le codent, le relisent et préparent la pull request. Écrit d'après la documentation, pas encore essayé.
+description: Installez Rico dans Antigravity : des skills qui analysent un ticket, le planifient, le codent, le relisent et préparent la pull request. Vous validez chaque arrêt.
 nav: Rico pour Antigravity
 
 # Rico pour Antigravity
