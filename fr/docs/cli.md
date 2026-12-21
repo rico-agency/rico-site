@@ -25,6 +25,7 @@
 | `rico set <project> <agent> <tool> <model> [effort]` | Fixe le modèle d'un seul agent. |
 | `rico link <project> <folder>` | Relie un worktree git à un projet. |
 | `rico backup [file.tgz]` | Sauvegarde vos dossiers de projet dans un seul fichier. |
+| `rico restore <file.tgz>` | Les remet à partir de ce fichier, sur une nouvelle machine ou après une perte. Voir [Sauvegarder et restaurer](#sauvegarder-et-restaurer). |
 | `rico uninstall [project]` | Retire Rico d'un projet. Vos notes sont conservées. |
 | `rico --version` | Affiche la version. |
 
@@ -46,7 +47,13 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 8. **Worktrees** : Rico propose un hook git qui relie tout seul les nouveaux worktrees.
 9. **Vos outils** : hébergeur de code, outil de tickets, outil de design. Voir « Connecter vos outils » ci-dessous.
 10. **Les règles qui demandent avant un push** : voir « Demander avant un push » ci-dessous.
-11. **Claude Code dans le dossier du projet** : `.rico` est un lien vers un dossier hors de votre dépôt, et Claude Code demande avant chaque modification d'un fichier hors du dépôt, sans « ne plus demander ». Rico propose d'ajouter, dans `.claude/settings.local.json` (masqué pour git, après une sauvegarde, à côté de vos règles), le dossier du projet comme dossier de travail et quatre règles qui laissent Claude Code y modifier et y écrire, et seulement là. Un projet installé avant cette question est interrogé à son prochain `rico update` dans un terminal ; un non n'est pas redemandé.
+11. **Vos outils d'IA dans le dossier du projet** : `.rico` est un lien vers un dossier hors de votre dépôt, et un outil d'IA demande avant de modifier un fichier hors du dépôt. Rico propose les règles qui laissent chaque outil écrire dans le dossier du projet, et seulement là, à côté de vos règles et après une sauvegarde :
+    - Claude Code : dans `.claude/settings.local.json` (masqué pour git), le dossier comme dossier de travail et quatre règles pour y modifier et y écrire.
+    - OpenCode : dans `~/.config/opencode/opencode.json`, une règle `external_directory` pour ce dossier. Rien n'est ajouté quand OpenCode est déjà ouvert à tous les dossiers.
+    - Antigravity : dans `~/.gemini/antigravity-cli/settings.json`, une règle pour lire et une règle pour écrire dans ce dossier.
+    - Codex : Rico ne change pas ses réglages. Si son bac à sable demande ou refuse, lancez-le avec `codex --add-dir ~/.rico/<project>`.
+
+    Un projet installé avant cette question est interrogé à son prochain `rico update` dans un terminal ; un non n'est pas redemandé. Les règles d'OpenCode et d'Antigravity viennent de leur documentation et n'ont pas été vérifiées en conditions réelles.
 
 `rico install` ne lit pas votre code : il faut pour cela votre outil d'IA. Il se termine donc en vous indiquant l'étape suivante, l'examen de l'architecture. Ouvrez votre outil d'IA dans le projet et lancez `/rico-init` une fois. Il lit votre code et soumet à votre approbation :
 
@@ -61,7 +68,7 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 - Des liens vers ce dossier dans votre dépôt, un par fichier, chacun masqué pour git sur votre machine. Rico les ajoute à côté de vos propres fichiers et n'en remplace jamais un.
 - Là où un dossier de votre outil d'IA (`.opencode`, `.claude`…) est lui-même un lien vers un dossier que vous partagez entre projets, Rico demande avant d'y ajouter ses liens, à côté de vos fichiers. Tous les projets qui utilisent ce dossier voient alors les commandes de Rico. Si ce dossier est dans un dépôt git à lui (vos dotfiles), les liens de Rico y sont aussi masqués pour git. Répondez non, ou installez avec `--yes`, et Rico n'y écrit rien.
 - Si vous l'acceptez, un hook git qui relie tout seul les nouveaux worktrees.
-- Si vous les acceptez, les règles de vos outils d'IA qui demandent avant un push, et celles qui laissent Claude Code écrire dans le dossier du projet.
+- Si vous les acceptez, les règles de vos outils d'IA qui demandent avant un push, et celles qui les laissent écrire dans le dossier du projet.
 
 `rico uninstall` retire tout cela et rien d'autre.
 
@@ -178,7 +185,28 @@ rico update                # then, in each project
 rico uninstall             # removes the links and the hook
 ```
 
-Votre dossier de projet dans `~/.rico/` est conservé. `rico backup` le sauvegarde dans un seul fichier.
+Votre dossier de projet dans `~/.rico/` est conservé.
+
+## Sauvegarder et restaurer
+
+Le travail en cours de vos tickets (analyses, plans, verrous), la mémoire, les règles et vos agents sont dans `~/.rico/`, hors de git : une nouvelle machine ne les reçoit pas avec un `git clone`.
+
+```sh
+rico backup                        # ~/rico-backup-<date>.tgz
+rico backup ~/Dropbox/rico.tgz     # or where you say: a synced folder, a USB key
+```
+
+Sur la nouvelle machine, une fois Rico installé :
+
+```sh
+rico restore rico.tgz              # the project folders come back in ~/.rico/
+cd my-project && rico install      # in each repository: Rico finds the folder and links it here
+```
+
+- **Rien n'est remplacé sans un oui.** Un projet déjà présent est gardé ; si vous dites oui, celui qui était là est d'abord sauvegardé dans un fichier à part. `--yes` garde tous les projets déjà présents.
+- **Le dépôt peut être ailleurs.** `rico install` rattache le dossier restauré au dépôt où vous le lancez, et propose de nouveau ce qui appartient à la machine : le hook, les règles de vos outils d'IA. Donnez au projet le même nom qu'avant.
+- **Hors de la sauvegarde** : votre code et les tests verrouillés, qui sont dans git, et ce qui est construit à partir du reste et reconstruit. Les jetons ne sont jamais dans `~/.rico/`.
+- `rico restore` n'écrit que des fichiers et des dossiers dans `~/.rico/` : un lien ou un chemin du fichier qui mène ailleurs est laissé de côté.
 
 ---
 

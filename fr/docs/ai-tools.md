@@ -23,6 +23,8 @@ La première fois que vous utilisez un outil, vérifiez une fois ces cinq points
 
 Si le point 1 ou 2 échoue alors que `rico status` montre les liens, l'outil ne suit pas les liens symboliques. Merci de le signaler : cet outil a besoin de copies à la place des liens.
 
+Dans l'application de bureau Claude, le volet de fichiers n'ouvre que les fichiers des dossiers de la session, et les fichiers de Rico sont dans `~/.rico/<project>`, hors de votre dépôt. Chaque commande de Rico demande à l'application, une fois par session, d'ajouter ce dossier à la session ; selon votre mode d'autorisation, l'application vous demande de confirmer. Si vous refusez, elle ne redemande pas dans cette session : les fichiers sont montrés dans la conversation au lieu d'être liés, et vous pouvez dire « ajoute le dossier de Rico » à tout moment pour que la question revienne.
+
 ## Outils pris en charge
 
 « → skills » veut dire que l'outil n'a pas cette notion : Rico installe donc un skill qui fait le même travail.
