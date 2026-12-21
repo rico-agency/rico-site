@@ -10,9 +10,12 @@
 | `rico install --yes` | Là où Rico est déjà installé : met à jour, sans poser de questions. |
 | `rico update` | Reconstruit et réinstalle. À lancer après une mise à jour de Rico ou la modification d'un agent. |
 | `rico status` | Liste vos projets, leurs outils d'IA et leurs tickets en cours. |
+| `rico tickets` | Liste les dossiers de tickets du projet : étapes faites, fusionné ou non, rétro faite ou non. |
+| `rico clean <ticket>…` ou `rico clean --merged` | Supprime des dossiers de tickets. Voir [Nettoyer les tickets](#nettoyer-les-tickets). |
 | `rico mode [agentic\|sdd]` | Change la [façon de travailler](spec-driven-development.md). |
 | `rico connect` | Règle votre hébergeur de code, votre outil de tickets et votre outil de design. |
 | `rico guard` | Fait demander vos outils d'IA avant un push, une pull request ou un commentaire public. Proposé aussi à la fin de `rico install`. |
+| `rico expect lock <KEY> <file>...` | Verrouille les tests attendus d'un ticket. `rico expect check <KEY>` dit ensuite si l'un d'eux a changé, et `rico expect selftest <KEY> --run "<command>"` s'ils attrapent les erreurs. |
 | `rico extend <name>` | Ajoute vos propres règles à un agent ou à une commande. |
 | `rico tool [tool]` | Fait passer le projet à un autre outil d'IA : sauvegarde le dossier du projet dans un fichier, retire les liens de l'ancien outil, installe le nouveau. `--yes` ne demande rien. |
 | `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour l'outil qui vous laisse choisir : OpenCode. |
@@ -42,6 +45,8 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 7. **Récapitulatif et confirmation.** Puis Rico installe.
 8. **Worktrees** : Rico propose un hook git qui relie tout seul les nouveaux worktrees.
 9. **Vos outils** : hébergeur de code, outil de tickets, outil de design. Voir « Connecter vos outils » ci-dessous.
+10. **Les règles qui demandent avant un push** : voir « Demander avant un push » ci-dessous.
+11. **Claude Code dans le dossier du projet** : `.rico` est un lien vers un dossier hors de votre dépôt, et Claude Code demande avant chaque modification d'un fichier hors du dépôt, sans « ne plus demander ». Rico propose d'ajouter, dans `.claude/settings.local.json` (masqué pour git, après une sauvegarde, à côté de vos règles), le dossier du projet comme dossier de travail et quatre règles qui laissent Claude Code y modifier et y écrire, et seulement là. Un projet installé avant cette question est interrogé à son prochain `rico update` dans un terminal ; un non n'est pas redemandé.
 
 `rico install` ne lit pas votre code : il faut pour cela votre outil d'IA. Il se termine donc en vous indiquant l'étape suivante, l'examen de l'architecture. Ouvrez votre outil d'IA dans le projet et lancez `/rico-init` une fois. Il lit votre code et soumet à votre approbation :
 
@@ -56,6 +61,7 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 - Des liens vers ce dossier dans votre dépôt, un par fichier, chacun masqué pour git sur votre machine. Rico les ajoute à côté de vos propres fichiers et n'en remplace jamais un.
 - Là où un dossier de votre outil d'IA (`.opencode`, `.claude`…) est lui-même un lien vers un dossier que vous partagez entre projets, Rico demande avant d'y ajouter ses liens, à côté de vos fichiers. Tous les projets qui utilisent ce dossier voient alors les commandes de Rico. Si ce dossier est dans un dépôt git à lui (vos dotfiles), les liens de Rico y sont aussi masqués pour git. Répondez non, ou installez avec `--yes`, et Rico n'y écrit rien.
 - Si vous l'acceptez, un hook git qui relie tout seul les nouveaux worktrees.
+- Si vous les acceptez, les règles de vos outils d'IA qui demandent avant un push, et celles qui laissent Claude Code écrire dans le dossier du projet.
 
 `rico uninstall` retire tout cela et rien d'autre.
 
@@ -95,6 +101,44 @@ Pour chaque outil d'IA du projet, Rico montre le fichier et le nombre de règles
 - Une règle pour ce projet seulement est proposée par défaut. Une règle qui touche tous vos projets, c'est à vous de l'ouvrir : Entrée, et `--yes`, répondent non.
 - `rico uninstall` retire exactement les règles que Rico a ajoutées, et rien de ce qui est à vous.
 
+## Verrouiller les tests attendus
+
+```sh
+rico expect lock PROJ-42 test/discount_test.dart test/fixtures/cart.json
+rico expect check PROJ-42
+```
+
+Des tests écrits avant le code disent ce que le code doit faire. Un modèle qui n'arrive pas à en faire passer un peut modifier le test au lieu du code. `rico expect lock` garde une empreinte de chaque fichier que vous nommez dans `.rico/tickets/<KEY>/EXPECT.lock`, hors de git, et `rico expect check` compare les fichiers avec elle. C'est la commande qui vérifie, pas un agent.
+
+- `check` se termine avec le code 0 et dit « Inchangé » quand chaque fichier correspond. Il se termine avec le code 1 et nomme chaque fichier modifié ou absent, avec son diff : par rapport à la version verrouillée quand les fichiers étaient commités au moment du verrou, sinon par rapport au dernier commit. Il se termine avec le code 2 quand il n'y a pas de verrou ou que la clé est invalide.
+- Nommez aussi les fichiers dont les tests dépendent : fixtures, mocks, configuration des tests, images de référence.
+- Un chemin hors du dépôt, un dossier ou un fichier absent est refusé, et rien n'est écrit.
+- Seuls les fichiers que vous nommez sont verrouillés. Le code de l'application reste libre.
+- Pour modifier exprès un test verrouillé, modifiez-le, puis verrouillez de nouveau avec une raison : `rico expect lock PROJ-42 test/discount_test.dart --reason "limit moved to 99"`. Le verrou garde une ligne datée par fichier modifié, retiré ou ajouté.
+- Le projet est celui du dossier où vous êtes, le dépôt principal ou un worktree relié ; sinon, nommez-le en dernier.
+
+### Les tests attrapent-ils les erreurs ?
+
+Un test verrouillé peut encore laisser passer une erreur. Une fois que le code fait passer les tests, `rico expect selftest` met de fausses erreurs dans le code, une à la fois, et lance les tests : chacune doit les faire échouer.
+
+Chaque fausse erreur est un fichier de `.rico/tickets/<KEY>/fakes/`, nommé d'après l'erreur qu'il introduit :
+
+```
+file: lib/cart.dart
+-   if (amount > 100)
++   if (amount >= 100)
+```
+
+```sh
+rico expect selftest PROJ-42 --run "flutter test test/discount_test.dart"
+```
+
+- D'abord, les tests tournent sur le code tel qu'il est : ils doivent passer, sinon rien n'est jugé (code 2).
+- Puis, pour chaque fausse erreur : le texte exact est remplacé, les tests tournent, et le fichier revient à l'octet près, même après une erreur ou un Ctrl-C. `✓ caught` : les tests ont échoué. `✗` : ils sont passés avec l'erreur dans le code, il manque donc un test.
+- Une fausse erreur dont le texte n'est pas exactement une fois dans le fichier, ou qui vise un test verrouillé, n'est pas applicable : une fausse erreur modifie le code, jamais les tests.
+- `--timeout <minutes>` (10 par défaut) limite chaque lancement ; un lancement trop long n'est pas jugé.
+- Code 0 quand chaque fausse erreur est attrapée, 1 sinon. À la fin, `git status` et le verrou doivent être comme avant.
+
 ## Ajouter vos propres règles
 
 ```sh
@@ -105,6 +149,23 @@ rico extend reviewer --global   # for all your projects
 Cette commande crée un fichier et affiche son chemin (et l'ouvre dans votre éditeur quand `EDITOR` est défini). Écrivez-y vos règles en mots simples, par exemple « toujours vérifier les migrations de base de données ». L'agent ou la commande les lit à chaque exécution. Vos règles s'ajoutent à celles de Rico : elles ne peuvent pas retirer une règle de sécurité, comme demander avant un push.
 
 Ne modifiez pas un fichier que Rico a installé (`.claude/skills/rico-quick/SKILL.md`…) : c'est un lien vers ce que Rico a construit, et le prochain `rico update` le reconstruit. Si vous l'avez fait, rien n'est perdu : avant de reconstruire, Rico copie chaque fichier que vous avez modifié ou ajouté dans `~/.rico/<project>/edited/`, les liste, et vous rappelle `rico extend`.
+
+## Nettoyer les tickets
+
+Chaque ticket garde ses fichiers de travail dans `~/.rico/<project>/tickets/<KEY>/`. Une fois le ticket fusionné, vous n'en avez plus besoin, sauf pour une chose : la rétro les lit.
+
+```sh
+rico tickets                 # chaque ticket : étapes faites, fusionné ou non, rétro faite ou non
+rico clean --merged          # supprime les tickets fusionnés dont la rétro est faite
+rico clean SHOP-1            # supprime un ticket
+```
+
+Dans votre outil d'IA, `/rico-clean` fait tout dans l'ordre : il liste les tickets, propose la rétro de chaque ticket fusionné, puis demande avant de supprimer.
+
+- **Fusionné** veut dire que chaque commit des étapes du plan est dans la branche cible (celle par défaut du dépôt distant, sinon `main` ou `master`). Rico ne fait pas de fetch : lancez `git fetch` d'abord. Une fusion en squash ne laisse aucune trace de ces commits : Rico ne voit pas le ticket comme fusionné, et vous le nommez avec `--force`.
+- **La rétro d'abord.** Sans le `RETRO.md` que `/rico-retro` laisse dans le dossier, `rico clean` refuse. `--no-retro` supprime sans elle ; ses leçons sont alors perdues.
+- **Rien n'est supprimé sans un nom.** `rico clean` seul ne fait rien. Il liste ce qu'il supprime, demande, et dit que c'est irréversible. `--yes` saute la question.
+- **Seul le dossier du ticket part.** La mémoire, les règles, vos agents et les dossiers des pull requests et des recettes restent.
 
 ## Mettre à jour et retirer
 

@@ -20,12 +20,13 @@ Le parcours complet, du ticket à la pull request.
 
 0. **Estimation.** Avant qu'aucun agent ne tourne, Rico évalue la taille du ticket à partir de son texte et d'un rapide coup d'œil à ce qu'il touche, puis propose un parcours (`/rico-quick` pour un petit, le plan complet, ou d'abord un affinage pour un gros ou un flou) et l'effort avec lequel les agents travailleront. **Arrêt : vous choisissez.**
 1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. Le relecteur, qui ne l'a pas écrit, le vérifie point par point : chaque règle a son étape, l'ordre tient, les décisions d'architecture sont respectées, les tests sont prévus. **Arrêt : vous validez le plan, avec ce verdict sous les yeux.**
-2. **Code.** Vous choisissez comment :
+2. **Les tests attendus, si vous les voulez.** Avant tout code, l'agent qa écrit les tests qui disent ce que le code doit faire, ses scénarios regroupés par critère, chacun en trois lignes courtes : étant donné un panier de 200 €, quand je passe commande, alors je paie 180 €. Le relecteur vérifie qu'aucune règle, aucune limite ni aucun cas d'erreur ne manque, et que les tests échouent sans le code. **Arrêt : vous validez les scénarios**, par leur numéro (« corrige le 2 : c'est 5,90 € »). Rico commite les tests et les verrouille avec `rico expect lock`. Pendant le code, `rico expect check` tourne avant chaque commit : si un test verrouillé a changé, Rico s'arrête et vous montre le diff, et vous seul pouvez l'accepter. Après la revue, l'agent qa écrit des erreurs plausibles et `rico expect selftest` met chacune dans le code : une erreur que les tests laissent passer est un test qui manque, que vous pouvez ajouter.
+3. **Code.** Vous choisissez comment :
    - `step` : une étape à la fois. **Arrêt après chaque étape : vous validez le commit.**
    - `auto` : toutes les étapes à la suite, avec des commits locaux. Il s'arrête au premier problème et ne fait jamais de push.
    - `me` : vous écrivez le code, un assistant vous guide et vérifie votre diff. Agentic workflow uniquement.
-3. **Revue.** Le relecteur lit tout ce qui a changé. Les problèmes sont corrigés, puis relus, jusqu'à ce qu'il n'en reste aucun.
-4. **Ensuite, chacun vous est proposé :** une visite guidée des fichiers modifiés, la recette, la pull request.
+4. **Revue.** Le relecteur lit tout ce qui a changé. Les problèmes sont corrigés, puis relus, jusqu'à ce qu'il n'en reste aucun.
+5. **Ensuite, chacun vous est proposé :** une visite guidée des fichiers modifiés, la recette, la pull request.
 
 Si une partie du travail est déjà faite (un affinage, un plan validé), `/rico-build` repart de là.
 
@@ -44,8 +45,9 @@ Si la correction grossit (un fichier hors du plan, une deuxième partie du code,
 
 Les deux moitiés de `/rico-build`, quand vous les voulez séparées.
 
-- `/rico-plan` écrit l'analyse et le plan, et fait vérifier le plan par le relecteur. Rien n'est codé.
+- `/rico-plan` écrit l'analyse et le plan, et fait vérifier le plan par le relecteur. Puis il propose les tests attendus, verrouillés une fois que vous les validez. Rien n'est codé.
 - `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un. Sur la branche principale, il propose d'abord la branche du ticket.
+- **Pas à pas**, chaque étape se termine par un arrêt : le résumé du diff et les vérifications. Rico vous demande alors si vous voulez relire les fichiers de l'étape un par un. Si oui, vous voyez un tableau des fichiers, puis chaque fichier avec ce qui a été fait et pourquoi, son diff et ce qui mérite votre regard, et vous validez, corrigez ou arrêtez après chacun. Si non, vous passez directement à la question du commit.
 
 ## Avant le code
 
@@ -132,6 +134,10 @@ Après un ticket : ce qui s'est bien passé, ce qui s'est mal passé, ce qu'il f
 - **Elle travaille sur des faits.** Elle compare les fichiers nommés par le plan aux fichiers réellement modifiés, lit ce que la revue et les tests ont trouvé, et écarte ce qu'elle ne peut pas appuyer sur une ligne du ticket, un commit ou un fil de discussion.
 - **Elle vérifie ce qui était déjà écrit.** Pour chaque note, règle et décision qui s'appliquait au ticket : suivie, pas suivie, ou fausse. Une note qui n'a pas empêché le problème est reformulée ou déplacée, pas répétée.
 - **Chaque leçon va là où elle sera lue.** Une règle d'une partie du code va dans les règles de cette partie, une habitude d'un agent dans son extension, un fait du projet dans la fiche du projet, un changement d'architecture dans une décision, et le reste dans une note de mémoire qui dit quand elle s'applique.
+
+### `/rico-clean`
+
+Range les dossiers de tickets une fois les tickets fusionnés. Il les liste, dit lesquels sont fusionnés et lesquels ont eu leur rétro, propose la rétro de chaque ticket fusionné (les leçons sont tirées du dossier, donc elle passe d'abord), puis demande avant de supprimer. La suppression elle-même est [`rico clean`](cli.md#nettoyer-les-tickets) ; rien d'autre n'est touché.
 
 ### `/rico-status`
 
