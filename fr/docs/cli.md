@@ -126,14 +126,21 @@ Des tests écrits avant le code disent ce que le code doit faire. Un modèle qui
 
 ### Ce qui arrête l'IA
 
-| | Claude Code | Autres outils d'IA |
-|---|---|---|
-| Écrire dans le fichier : une redirection, un script qui l'ouvre | le fichier est en lecture seule | le fichier est en lecture seule |
-| Les outils d'édition, et `sed -i`, qui mettent un nouveau fichier à la place | refusé par une règle | pas toujours arrêté : `check` le voit |
-| `chmod`, `rm`, `mv` sur le fichier | refusé par une règle | pas arrêté : `check` le voit |
-| `rico expect unlock` | l'outil vous demande | l'outil vous demande |
+| | Claude Code | OpenCode | Antigravity | Codex |
+|---|---|---|---|---|
+| Écrire dans le fichier : une redirection, un script qui l'ouvre | fichier en lecture seule | fichier en lecture seule | fichier en lecture seule | fichier en lecture seule |
+| Les outils d'édition, qui mettent un nouveau fichier à la place | refusé par une règle | refusé par une règle | refusé par une règle | pas toujours arrêté |
+| `sed -i` sur le fichier | refusé par une règle | refusé par une règle | pas arrêté | pas arrêté |
+| `chmod`, `rm`, `mv` sur le fichier | refusé par une règle | refusé par une règle | pas arrêté | pas arrêté |
+| `rico expect unlock` | l'outil vous demande | l'outil vous demande | l'outil vous demande | l'outil vous demande |
 
-Les règles de Claude Code suivent sa documentation ; elles n'ont pas encore été vérifiées en conditions réelles. Elles viennent avec `rico guard` (ou la même question de `rico install`) : elles sont ajoutées à chaque verrouillage, pour ces fichiers seulement, et retirées au déverrouillage. Sans elles, les fichiers sont seulement en lecture seule. Dans un projet installé avant cette version, lancez `rico guard` une fois.
+Ce qui n'est pas arrêté est tout de même vu : `rico expect check` le montre avant le commit.
+
+- **Où sont les règles** : avec celles de `rico guard`, ou pour OpenCode dans `.opencode/opencode.json` du projet, caché de git. Rico les ajoute à chaque verrouillage, pour ces fichiers seulement, et les retire au déverrouillage.
+- **Elles ont besoin de `rico guard`** (ou de la même question de `rico install`). Sans lui, les fichiers sont seulement en lecture seule. Dans un projet installé avant cette version, lancez-le une fois.
+- **OpenCode** : ouvrez-le à la racine du dépôt. Ses règles nomment un fichier par son chemin depuis le dossier où il est ouvert.
+- **Essayé en vrai** : OpenCode 2.3.0 a refusé de modifier un test verrouillé, même avec `--auto`. Les règles de Claude Code et d'Antigravity suivent leur documentation ; elles n'ont pas encore été vérifiées en conditions réelles.
+- **Codex** n'a pas de règle pour un seul fichier que Rico pourrait ajouter sans modifier votre `config.toml`.
 
 C'est un verrou, pas un coffre-fort. L'IA tourne avec vos droits : un script fait pour le contourner (changer les droits, puis réécrire le fichier) le peut encore. C'est le rôle de `rico expect check` : il compare les empreintes avant chaque commit et montre le diff.
 
