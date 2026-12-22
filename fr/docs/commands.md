@@ -61,7 +61,7 @@ Votre outil d'IA peut encore poser ses propres questions de permission, pour lan
 Les deux moitiés de `/rico-build`, quand vous les voulez séparées.
 
 - `/rico-plan` écrit l'analyse et le plan, et fait vérifier le plan par le relecteur. Puis il propose les tests attendus, verrouillés une fois que vous les validez. Rien n'est codé.
-- `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un. Sur la branche principale, il propose d'abord la branche du ticket.
+- `/rico-do` code un plan validé et reprend à la première étape qui n'est pas faite. Sans plan, il propose d'en faire un. Sur la branche principale, il propose d'abord la branche du ticket. Une fois toutes les étapes faites, si le ticket a des tests verrouillés, il lance les mutants : l'agent qa écrit des erreurs plausibles et `rico expect selftest` vérifie que les tests attrapent chacune.
 - **Pas à pas**, chaque étape se termine par un arrêt : le résumé du diff et les vérifications. Rico vous demande alors si vous voulez relire les fichiers de l'étape un par un. Si oui, vous voyez un tableau des fichiers, puis chaque fichier avec ce qui a été fait et pourquoi, son diff et ce qui mérite votre regard, et vous validez, corrigez ou arrêtez après chacun. Si non, vous passez directement à la question du commit.
 
 ## Avant le code
