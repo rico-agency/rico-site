@@ -115,6 +115,8 @@ rico expect check PROJ-42
 
 Des tests écrits avant le code disent ce que le code doit faire. Un modèle qui n'arrive pas à en faire passer un peut modifier le test au lieu du code. `rico expect lock` garde une empreinte de chaque fichier que vous nommez dans `.rico/tickets/<KEY>/EXPECT.lock`, hors de git, et `rico expect check` compare les fichiers avec elle. C'est la commande qui vérifie, pas un agent.
 
+<p align="center"><img src="../assets/expected-tests.fr.svg" alt="De rico expect lock à rico expect selftest : ce que fait la commande" width="720"></p>
+
 - `check` se termine avec le code 0 et dit « Inchangé » quand chaque fichier correspond. Il se termine avec le code 1 et nomme chaque fichier modifié ou absent, avec son diff : par rapport à la version verrouillée quand les fichiers étaient commités au moment du verrou, sinon par rapport au dernier commit. Il se termine avec le code 2 quand il n'y a pas de verrou ou que la clé est invalide.
 - Nommez aussi les fichiers dont les tests dépendent : fixtures, mocks, configuration des tests, images de référence.
 - Un chemin hors du dépôt, un dossier ou un fichier absent est refusé, et rien n'est écrit.
@@ -147,7 +149,7 @@ Tant que le verrou est ouvert, `check` se termine avec le code 1. `rico clean`, 
 
 ### Les tests attrapent-ils les erreurs ?
 
-Un test verrouillé peut encore laisser passer une erreur. Une fois que le code fait passer les tests, `rico expect selftest` met de fausses erreurs dans le code, une à la fois, et lance les tests : chacune doit les faire échouer.
+Un test verrouillé peut encore laisser passer une erreur. Une fois que le code fait passer les tests, `rico expect selftest` met de fausses erreurs dans le code, une à la fois, et lance les tests : chacune doit les faire échouer. Ces fausses erreurs sont ce que le test de mutation appelle des **mutants** : un mutant que les tests laissent passer révèle un test qui manque.
 
 Chaque fausse erreur est un fichier de `.rico/tickets/<KEY>/fakes/`, nommé d'après l'erreur qu'il introduit :
 
@@ -167,6 +169,19 @@ rico expect selftest PROJ-42 --run "flutter test test/discount_test.dart"
 - Une fausse erreur dont le texte n'est pas exactement une fois dans le fichier, ou qui vise un test verrouillé, n'est pas applicable : une fausse erreur modifie le code, jamais les tests.
 - `--timeout <minutes>` (10 par défaut) limite chaque lancement ; un lancement trop long n'est pas jugé.
 - Code 0 quand chaque fausse erreur est attrapée, 1 sinon. À la fin, `git status` et le verrou doivent être comme avant.
+
+### Les idées derrière
+
+Aucune n'est nouvelle. Rico les réunit pour un cas où celui qui écrit le code peut aussi être tenté de changer les tests.
+
+| Nom connu | Dans Rico |
+|---|---|
+| Scénarios « étant donné, quand, alors » (développement piloté par le comportement, BDD) | l'agent qa les écrit à partir du ticket, et vous les validez |
+| Tests avant le code (développement piloté par les tests, TDD) | les tests attendus, qui doivent d'abord échouer |
+| Empreintes de fichiers | `rico expect lock` et `rico expect check` |
+| Mutants (test de mutation) | les fausses erreurs, et `rico expect selftest` |
+
+Un outil de test de mutation (Stryker, PIT…) fabrique seul beaucoup de mutants, à partir de petits changements du code : `>` devient `>=`. Dans Rico, l'agent qa en écrit quelques-uns pour le ticket, proches de ses règles : « la remise s'applique aussi en dessous de 100 € ». Un bon résultat vaut donc pour ces erreurs-là, pas pour toutes les erreurs possibles. Si votre projet a déjà un tel outil, gardez-le : les deux se complètent.
 
 ## Ajouter vos propres règles
 

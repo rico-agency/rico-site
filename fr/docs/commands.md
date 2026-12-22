@@ -16,7 +16,9 @@ Un `<ticket>` est une clé de votre outil de tickets (`PROJ-123`) ou une phrase.
 
 ### `/rico-build <ticket>`
 
-Le parcours complet, du ticket à la pull request.
+Le parcours complet, du ticket à la pull request. Les agents écrivent, la commande `rico` vérifie, vous décidez :
+
+<p align="center"><img src="../assets/workflow.fr.svg" alt="Vous, les agents et la commande rico, du plan à la pull request" width="720"></p>
 
 0. **Estimation.** Avant qu'aucun agent ne tourne, Rico évalue la taille du ticket à partir de son texte et d'un rapide coup d'œil à ce qu'il touche, puis propose un parcours (`/rico-quick` pour un petit, le plan complet, ou d'abord un affinage pour un gros ou un flou) et l'effort avec lequel les agents travailleront. **Arrêt : vous choisissez.**
 1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. Le relecteur, qui ne l'a pas écrit, le vérifie point par point : chaque règle a son étape, l'ordre tient, les décisions d'architecture sont respectées, les tests sont prévus. **Arrêt : vous validez le plan, avec ce verdict sous les yeux.**

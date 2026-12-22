@@ -643,7 +643,7 @@ def build(out):
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
-    for name in ("logo.svg", "avatar.svg", "avatar.png", "roles.svg"):
+    for name in ("logo.svg", "avatar.svg", "avatar.png", "roles.svg", "workflow.svg", "workflow.fr.svg", "expected-tests.svg", "expected-tests.fr.svg"):
         shutil.copy(ROOT / "assets" / name, out / "assets" / name)
     shutil.copy(HERE / "assets/social.png", out / "assets/social.png")  # 1200x630, the preview of a shared link
     # The icon a search engine shows next to the site: Google wants a square of 48 pixels or a multiple, at a stable address,
