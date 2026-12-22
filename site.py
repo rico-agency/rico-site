@@ -59,7 +59,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "skills_home": ("The skills", "One skill per job. The agents do the work, and stop to ask.",
                         'You type a skill in your AI tool. A ticket can be a key from your ticket tool (Jira, Linear, GitHub issues…) or a sentence. <a href="{L}skills/">All the skills</a>.'),
         "crew": ("The agents", "Each agent has one job.", "The skills call them for you, and a badge in the terminal shows who is working.", "The agents of Rico, from the product owner to the retrospective"),
-        "trust": ("When the AI writes the code", "You check what matters, not every line.", 'The tests are yours, and the review says where to look. <a href="{L}docs/cli/#lock-the-expected-tests">How the lock works</a>.',
+        "trust": ("When the AI writes the code", "You validate the scenarios. The AI writes the code. It can't quietly change the tests.", 'You check what matters, not every line. <a href="{L}docs/cli/#lock-the-expected-tests">How the lock works</a>.',
                   [("Tests locked before the code", "The qa agent writes the tests first, and you validate their scenarios. Rico then locks the files: they are read-only, and a change is caught before each commit."),
                    ("Tests that are tested", "Once the code passes, Rico puts fake mistakes in it, one at a time. A mistake the tests let through is a missing test."),
                    ("The few files to read yourself", "The review names at most five files where a mistake costs much and does not show on the screen: money, saved data, access. Each comes with the question to ask while reading.")]),
@@ -118,7 +118,7 @@ T = {  # every sentence the site adds to what the README and the docs say
         "skills_home": ("Les skills", "Un skill par besoin. Les agents font le travail, et s'arrêtent pour demander.",
                         'Vous tapez un skill dans votre outil IA. Un ticket peut être une clé de votre outil de tickets (Jira, Linear, GitHub issues…) ou une phrase. <a href="{L}skills/">Tous les skills</a>.'),
         "crew": ("Les agents", "Chaque agent a un seul métier.", "Les skills les appellent pour vous, et un badge dans le terminal montre qui travaille.", "Les agents de Rico, du product owner à la rétrospective"),
-        "trust": ("Quand l'IA écrit le code", "Vous vérifiez ce qui compte, pas chaque ligne.", 'Les tests sont à vous, et la revue dit où regarder. <a href="{L}docs/cli/#verrouiller-les-tests-attendus">Comment marche le verrou</a>.',
+        "trust": ("Quand l'IA écrit le code", "Vous validez les scénarios. L'IA écrit le code. Elle ne peut pas changer les tests en douce.", 'Vous vérifiez ce qui compte, pas chaque ligne. <a href="{L}docs/cli/#verrouiller-les-tests-attendus">Comment marche le verrou</a>.',
                   [("Des tests verrouillés avant le code", "L'agent qa écrit d'abord les tests, et vous validez leurs scénarios. Rico verrouille ensuite les fichiers : ils sont en lecture seule, et un changement est repéré avant chaque commit."),
                    ("Des tests eux-mêmes testés", "Une fois que le code passe, Rico y met de fausses erreurs, une à la fois. Une erreur que les tests laissent passer, c'est un test qui manque."),
                    ("Les quelques fichiers à lire vous-même", "La revue désigne cinq fichiers au plus, où une erreur coûte cher et ne se voit pas à l'écran : argent, données enregistrées, accès. Chacun vient avec la question à se poser en le lisant.")]),
@@ -494,6 +494,13 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
 </div>
 
 <section>
+  <p class="eyebrow">{t["trust"][0]}</p>
+  <h2>{t["trust"][1]}</h2>
+  <p class="sub">{fill(t["trust"][2])}</p>
+  <div class="grid">{two(t["trust"][3])}</div>
+</section>
+
+<section>
   <p class="eyebrow">{t["tools_home"][0]}</p>
   <h2>{t["tools_home"][1]}</h2>
   <p class="sub">{t["tools_home"][2]}</p>
@@ -526,13 +533,6 @@ document.querySelectorAll("[data-lang]").forEach(function (a) {{
   <p class="sub">{t["crew"][2]}</p>
   <img class="strip" src="{root}assets/roles.svg#svgView(viewBox(0,110,2076,390))" alt="{html.escape(t["crew"][3])}">
   <div class="grid crew">{crew}</div>
-</section>
-
-<section>
-  <p class="eyebrow">{t["trust"][0]}</p>
-  <h2>{t["trust"][1]}</h2>
-  <p class="sub">{fill(t["trust"][2])}</p>
-  <div class="grid">{two(t["trust"][3])}</div>
 </section>
 
 <section id="faq">
