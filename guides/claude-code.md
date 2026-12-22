@@ -47,6 +47,7 @@ A ticket can be a key from Jira, Linear or GitHub issues, or a plain sentence. L
 - **Each agent has its model.** By default, the hardest work (analysis, architecture, review) goes to Opus and everyday code to Sonnet. `rico install` shows the table before installing, and `rico models choose` changes it.
 - **The reviewer cannot write.** The agents that must only read, such as `rico-reviewer`, are installed without the tools that write files. After a review, `git status` shows no change.
 - **Claude Code itself asks before a push.** `rico guard` adds permission rules to `.claude/settings.local.json`, for this project only: before a `git push` or a pull request, Claude Code asks you, whatever the model decided. See [Ask before a push](../docs/cli.md#ask-before-a-push).
+- **It cannot quietly rewrite your tests.** Once you validate the expected tests, `rico expect lock` makes them read-only and adds rules so that Claude Code refuses to edit them. These rules follow its documentation and are not checked in a real run yet. See [Lock the expected tests](../docs/cli.md#lock-the-expected-tests).
 - **Your repository stays clean.** Rico's files live in `~/.rico/`. Your repository only gets links in `.claude/`, hidden from git on your machine: `git status` does not change and your team sees nothing.
 
 ## What Rico does not do
@@ -59,4 +60,4 @@ A ticket can be a key from Jira, Linear or GitHub issues, or a plain sentence. L
 
 The same agents and commands also install in [OpenCode](guides/opencode.md), [Codex](guides/codex.md) and [Antigravity](guides/antigravity.md). `rico tool opencode` switches a project to another tool without losing its notes, rules or tickets.
 
-To go further: [how Rico works](../docs/how-it-works.md), [every command in detail](../docs/commands.md), or [Spec Driven Development with AI agents](guides/spec-driven-development.md).
+To go further: [how Rico works](../docs/how-it-works.md), or [every command in detail](../docs/commands.md).

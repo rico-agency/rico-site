@@ -12,10 +12,9 @@
 | `rico status` | Liste vos projets, leurs outils d'IA et leurs tickets en cours. |
 | `rico tickets` | Liste les dossiers de tickets du projet : étapes faites, fusionné ou non, rétro faite ou non. |
 | `rico clean <ticket>…` ou `rico clean --merged` | Supprime des dossiers de tickets. Voir [Nettoyer les tickets](#nettoyer-les-tickets). |
-| `rico mode [agentic\|sdd]` | Change la [façon de travailler](spec-driven-development.md). |
 | `rico connect` | Règle votre hébergeur de code, votre outil de tickets et votre outil de design. |
 | `rico guard` | Fait demander vos outils d'IA avant un push, une pull request ou un commentaire public. Proposé aussi à la fin de `rico install`. |
-| `rico expect lock <KEY> <file>...` | Verrouille les tests attendus d'un ticket. `rico expect check <KEY>` dit ensuite si l'un d'eux a changé, et `rico expect selftest <KEY> --run "<command>"` s'ils attrapent les erreurs. |
+| `rico expect lock <KEY> <file>...` | Verrouille les tests attendus d'un ticket. `rico expect check <KEY>` dit ensuite si l'un d'eux a changé, et `rico expect selftest <KEY> --run "<command>"` s'ils attrapent les erreurs. `rico expect unlock <KEY>` ouvre le verrou. |
 | `rico extend <name>` | Ajoute vos propres règles à un agent ou à une commande. |
 | `rico tool [tool]` | Fait passer le projet à un autre outil d'IA : sauvegarde le dossier du projet dans un fichier, retire les liens de l'ancien outil, installe le nouveau. `--yes` ne demande rien. |
 | `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour l'outil qui vous laisse choisir : OpenCode. |
@@ -29,7 +28,7 @@
 | `rico uninstall [project]` | Retire Rico d'un projet. Vos notes sont conservées. |
 | `rico --version` | Affiche la version. |
 
-`update`, `connect`, `mode`, `tool`, `provider`, `model` et `uninstall` prennent le projet du dossier où vous vous trouvez quand vous n'en nommez aucun.
+`update`, `connect`, `tool`, `provider`, `model` et `uninstall` prennent le projet du dossier où vous vous trouvez quand vous n'en nommez aucun.
 
 ## `rico install`, question par question
 
@@ -38,16 +37,15 @@ Appuyez sur Entrée pour garder une valeur par défaut. Rien n'est écrit avant 
 Les choix sont des listes où vous vous déplacez avec les flèches. Là où le terminal ne peut pas les dessiner (un script, un tube), Rico demande à la place des numéros sur une ligne.
 
 1. **Langue** : anglais ou français. Les agents vous répondent et écrivent leurs fichiers dans cette langue.
-2. **Façon de travailler** : Agentic workflow ou Spec Driven Development.
-3. **Projet** : Rico trouve le dépôt et propose un nom. En Spec Driven Development, il demande aussi où ranger les specs dans votre dépôt.
-4. **Outil d'IA** : une liste où vous en choisissez un. L'outil trouvé sur votre machine est déjà sélectionné : déplacez-vous avec les flèches, confirmez avec Entrée. Sans terminal où dessiner (un script, un tube), Rico affiche à la place des numéros à taper, et vous pouvez alors donner plusieurs outils.
-5. **Modèles** : OpenCode donne accès aux modèles de plusieurs éditeurs. Rico demande donc d'abord lesquels se trouvent derrière : Claude, GPT, Gemini, GitHub Copilot, DeepSeek, Mistral, Grok, OpenRouter ou un autre fournisseur. Choisissez-en un, ou le modèle de votre session. Le modèle de chaque niveau de travail est ensuite proposé parmi ceux de ce fournisseur : vous le gardez, vous en choisissez un autre ou vous en tapez un. Puis, pour chaque outil d'IA, un tableau des agents avec leur modèle et leur effort. Entrée les garde tous. Pour en changer certains, cochez-les avec Espace, puis choisissez le modèle et l'effort de chacun dans une liste où la valeur recommandée est signalée. Vous pouvez aussi taper le nom d'un modèle que Rico ne connaît pas.
-6. **Portée** : `project` installe dans ce dépôt seulement ; `global` rend les agents disponibles dans tous vos projets.
-7. **Récapitulatif et confirmation.** Puis Rico installe.
-8. **Worktrees** : Rico propose un hook git qui relie tout seul les nouveaux worktrees.
-9. **Vos outils** : hébergeur de code, outil de tickets, outil de design. Voir « Connecter vos outils » ci-dessous.
-10. **Les règles qui demandent avant un push** : voir « Demander avant un push » ci-dessous.
-11. **Vos outils d'IA dans le dossier du projet** : `.rico` est un lien vers un dossier hors de votre dépôt, et un outil d'IA demande avant de modifier un fichier hors du dépôt. Rico propose les règles qui laissent chaque outil écrire dans le dossier du projet, et seulement là, à côté de vos règles et après une sauvegarde :
+2. **Projet** : Rico trouve le dépôt et propose un nom.
+3. **Outil d'IA** : une liste où vous en choisissez un. L'outil trouvé sur votre machine est déjà sélectionné : déplacez-vous avec les flèches, confirmez avec Entrée. Sans terminal où dessiner (un script, un tube), Rico affiche à la place des numéros à taper, et vous pouvez alors donner plusieurs outils.
+4. **Modèles** : OpenCode donne accès aux modèles de plusieurs éditeurs. Rico demande donc d'abord lesquels se trouvent derrière : Claude, GPT, Gemini, GitHub Copilot, DeepSeek, Mistral, Grok, OpenRouter ou un autre fournisseur. Choisissez-en un, ou le modèle de votre session. Le modèle de chaque niveau de travail est ensuite proposé parmi ceux de ce fournisseur : vous le gardez, vous en choisissez un autre ou vous en tapez un. Puis, pour chaque outil d'IA, un tableau des agents avec leur modèle et leur effort. Entrée les garde tous. Pour en changer certains, cochez-les avec Espace, puis choisissez le modèle et l'effort de chacun dans une liste où la valeur recommandée est signalée. Vous pouvez aussi taper le nom d'un modèle que Rico ne connaît pas.
+5. **Portée** : `project` installe dans ce dépôt seulement ; `global` rend les agents disponibles dans tous vos projets.
+6. **Récapitulatif et confirmation.** Puis Rico installe.
+7. **Worktrees** : Rico propose un hook git qui relie tout seul les nouveaux worktrees. Un projet à qui la question n'a jamais été posée, installé avant elle, la reçoit à son prochain `rico update` dans un terminal ; un non n'est pas redemandé.
+8. **Vos outils** : hébergeur de code, outil de tickets, outil de design. Voir « Connecter vos outils » ci-dessous.
+9. **Les règles qui demandent avant un push** : voir « Demander avant un push » ci-dessous.
+10. **Vos outils d'IA dans le dossier du projet** : `.rico` est un lien vers un dossier hors de votre dépôt, et un outil d'IA demande avant de modifier un fichier hors du dépôt. Rico propose les règles qui laissent chaque outil écrire dans le dossier du projet, et seulement là, à côté de vos règles et après une sauvegarde :
     - Claude Code : dans `.claude/settings.local.json` (masqué pour git), le dossier comme dossier de travail et quatre règles pour y modifier et y écrire.
     - OpenCode : dans `~/.config/opencode/opencode.json`, une règle `external_directory` pour ce dossier. Rien n'est ajouté quand OpenCode est déjà ouvert à tous les dossiers.
     - Antigravity : dans `~/.gemini/antigravity-cli/settings.json`, une règle pour lire et une règle pour écrire dans ce dossier.
@@ -64,7 +62,7 @@ Les choix sont des listes où vous vous déplacez avec les flèches. Là où le 
 ## Ce que `rico install` installe
 
 - Un dossier pour le projet dans `~/.rico/`, hors de tout dépôt.
-- Tous les agents et toutes les commandes de Rico, chacun nommé `rico-<name>` (`/rico-build`, `rico-reviewer`…). Ainsi, aucun ne prend le nom d'une commande que votre outil d'IA possède déjà, comme `/plan` ou `/review`. Il n'y a rien à choisir : seul `dev-assistant` est écarté en Spec Driven Development, où vous ne codez pas.
+- Tous les agents et toutes les commandes de Rico, chacun nommé `rico-<name>` (`/rico-build`, `rico-reviewer`…). Ainsi, aucun ne prend le nom d'une commande que votre outil d'IA possède déjà, comme `/plan` ou `/review`. Il n'y a rien à choisir.
 - Des liens vers ce dossier dans votre dépôt, un par fichier, chacun masqué pour git sur votre machine. Rico les ajoute à côté de vos propres fichiers et n'en remplace jamais un.
 - Là où un dossier de votre outil d'IA (`.opencode`, `.claude`…) est lui-même un lien vers un dossier que vous partagez entre projets, Rico demande avant d'y ajouter ses liens, à côté de vos fichiers. Tous les projets qui utilisent ce dossier voient alors les commandes de Rico. Si ce dossier est dans un dépôt git à lui (vos dotfiles), les liens de Rico y sont aussi masqués pour git. Répondez non, ou installez avec `--yes`, et Rico n'y écrit rien.
 - Si vous l'acceptez, un hook git qui relie tout seul les nouveaux worktrees.
@@ -92,7 +90,7 @@ Les jetons restent dans votre profil de shell ou votre trousseau, jamais dans le
 rico guard
 ```
 
-Les commandes de Rico s'arrêtent et demandent avant toute action publique. Mais un modèle peut ignorer une consigne écrite. Une règle de permission de l'outil d'IA ne peut pas être ignorée : c'est l'outil lui-même qui vous pose la question, quoi que le modèle ait décidé. `rico guard` ajoute de telles règles pour `git push`, pour la création, la fusion, le commentaire et la revue d'une pull request avec `gh` ou `glab`, et pour les outils du connecteur de votre hébergeur de code qui font la même chose.
+Les commandes de Rico s'arrêtent et demandent avant toute action publique. Mais un modèle peut ignorer une consigne écrite. Une règle de permission de l'outil d'IA ne peut pas être ignorée : c'est l'outil lui-même qui vous pose la question, quoi que le modèle ait décidé. `rico guard` ajoute de telles règles pour `git push`, pour la création, la fusion, le commentaire et la revue d'une pull request avec `gh` ou `glab`, et pour les outils du connecteur de votre hébergeur de code qui font la même chose. Il couvre aussi `rico expect unlock` : ouvrir le verrou des [tests attendus](#verrouiller-les-tests-attendus), c'est à vous de le décider.
 
 Pour chaque outil d'IA du projet, Rico montre le fichier et le nombre de règles, et n'écrit qu'avec votre accord :
 
@@ -121,8 +119,31 @@ Des tests écrits avant le code disent ce que le code doit faire. Un modèle qui
 - Nommez aussi les fichiers dont les tests dépendent : fixtures, mocks, configuration des tests, images de référence.
 - Un chemin hors du dépôt, un dossier ou un fichier absent est refusé, et rien n'est écrit.
 - Seuls les fichiers que vous nommez sont verrouillés. Le code de l'application reste libre.
-- Pour modifier exprès un test verrouillé, modifiez-le, puis verrouillez de nouveau avec une raison : `rico expect lock PROJ-42 test/discount_test.dart --reason "limit moved to 99"`. Le verrou garde une ligne datée par fichier modifié, retiré ou ajouté.
 - Le projet est celui du dossier où vous êtes, le dépôt principal ou un worktree relié ; sinon, nommez-le en dernier.
+- Le verrou garde une ligne datée par déverrouillage, et par fichier modifié, retiré ou ajouté.
+
+### Ce qui arrête l'IA
+
+| | Claude Code | Autres outils d'IA |
+|---|---|---|
+| Écrire dans le fichier : une redirection, un script qui l'ouvre | le fichier est en lecture seule | le fichier est en lecture seule |
+| Les outils d'édition, et `sed -i`, qui mettent un nouveau fichier à la place | refusé par une règle | pas toujours arrêté : `check` le voit |
+| `chmod`, `rm`, `mv` sur le fichier | refusé par une règle | pas arrêté : `check` le voit |
+| `rico expect unlock` | l'outil vous demande | l'outil vous demande |
+
+Les règles de Claude Code suivent sa documentation ; elles n'ont pas encore été vérifiées en conditions réelles. Elles viennent avec `rico guard` (ou la même question de `rico install`) : elles sont ajoutées à chaque verrouillage, pour ces fichiers seulement, et retirées au déverrouillage. Sans elles, les fichiers sont seulement en lecture seule. Dans un projet installé avant cette version, lancez `rico guard` une fois.
+
+C'est un verrou, pas un coffre-fort. L'IA tourne avec vos droits : un script fait pour le contourner (changer les droits, puis réécrire le fichier) le peut encore. C'est le rôle de `rico expect check` : il compare les empreintes avant chaque commit et montre le diff.
+
+Pour modifier exprès un test verrouillé :
+
+```sh
+rico expect unlock PROJ-42 --reason "limit moved to 99"
+# change the test, then
+rico expect lock PROJ-42 test/discount_test.dart test/fixtures/cart.json
+```
+
+Tant que le verrou est ouvert, `check` se termine avec le code 1. `rico clean`, une fois le ticket fusionné, et `rico uninstall` rendent les fichiers modifiables. D'ici là, votre propre éditeur les voit aussi en lecture seule.
 
 ### Les tests attrapent-ils les erreurs ?
 
@@ -142,6 +163,7 @@ rico expect selftest PROJ-42 --run "flutter test test/discount_test.dart"
 
 - D'abord, les tests tournent sur le code tel qu'il est : ils doivent passer, sinon rien n'est jugé (code 2).
 - Puis, pour chaque fausse erreur : le texte exact est remplacé, les tests tournent, et le fichier revient à l'octet près, même après une erreur ou un Ctrl-C. `✓ caught` : les tests ont échoué. `✗` : ils sont passés avec l'erreur dans le code, il manque donc un test.
+- Un selftest tué en plein milieu (terminal fermé, coupure de courant) laisse une erreur dans le code. L'original est d'abord copié dans le dossier du ticket : la commande `rico expect` suivante le remet et le dit. Si vous avez modifié le fichier entre-temps, elle ne touche à rien et vous montre les deux.
 - Une fausse erreur dont le texte n'est pas exactement une fois dans le fichier, ou qui vise un test verrouillé, n'est pas applicable : une fausse erreur modifie le code, jamais les tests.
 - `--timeout <minutes>` (10 par défaut) limite chaque lancement ; un lancement trop long n'est pas jugé.
 - Code 0 quand chaque fausse erreur est attrapée, 1 sinon. À la fin, `git status` et le verrou doivent être comme avant.

@@ -47,6 +47,7 @@ Un ticket peut être une clé Jira, Linear ou GitHub issues, ou une simple phras
 - **Chaque agent a son modèle.** Par défaut, le travail le plus difficile (analyse, architecture, revue) va à Opus et le code de tous les jours à Sonnet. `rico install` montre le tableau avant d'installer, et `rico models choose` le change.
 - **Le relecteur ne peut pas écrire.** Les agents qui doivent seulement lire, comme `rico-reviewer`, sont installés sans les outils qui écrivent des fichiers. Après une revue, `git status` ne montre aucun changement.
 - **Claude Code lui-même demande avant un push.** `rico guard` ajoute des règles de permission dans `.claude/settings.local.json`, pour ce projet seulement : avant un `git push` ou une pull request, c'est Claude Code qui vous pose la question, quoi que le modèle ait décidé. Voir [Demander avant un push](../docs/cli.md#demander-avant-un-push).
+- **Il ne peut pas réécrire vos tests en douce.** Une fois que vous validez les tests attendus, `rico expect lock` les met en lecture seule et ajoute des règles pour que Claude Code refuse de les modifier. Ces règles suivent sa documentation et ne sont pas encore vérifiées en conditions réelles. Voir [Verrouiller les tests attendus](../docs/cli.md#verrouiller-les-tests-attendus).
 - **Votre dépôt reste propre.** Les fichiers de Rico sont dans `~/.rico/`. Votre dépôt ne reçoit que des liens dans `.claude/`, masqués pour git sur votre machine : `git status` ne change pas et votre équipe ne voit rien.
 
 ## Ce que Rico ne fait pas
@@ -59,4 +60,4 @@ Un ticket peut être une clé Jira, Linear ou GitHub issues, ou une simple phras
 
 Les mêmes agents et les mêmes commandes s'installent aussi dans [OpenCode](guides/opencode.md), [Codex](guides/codex.md) et [Antigravity](guides/antigravity.md). `rico tool opencode` fait passer un projet à un autre outil sans perdre ses notes, ses règles ni ses tickets.
 
-Pour aller plus loin : [comment Rico fonctionne](../docs/how-it-works.md), [toutes les commandes en détail](../docs/commands.md), ou [le Spec Driven Development avec des agents IA](guides/spec-driven-development.md).
+Pour aller plus loin : [comment Rico fonctionne](../docs/how-it-works.md), ou [toutes les commandes en détail](../docs/commands.md).

@@ -58,4 +58,4 @@ Perdu ? Le skill `rico-help` dit quoi faire ensuite.
 
 Les mêmes agents s'installent aussi dans [Claude Code](guides/claude-code.md), [OpenCode](guides/opencode.md) et [Antigravity](guides/antigravity.md). `rico tool claude` fait passer un projet à un autre outil sans perdre ses notes, ses règles ni ses tickets.
 
-Pour aller plus loin : [comment Rico fonctionne](../docs/how-it-works.md), [toutes les commandes en détail](../docs/commands.md), ou [le Spec Driven Development avec des agents IA](guides/spec-driven-development.md).
+Pour aller plus loin : [comment Rico fonctionne](../docs/how-it-works.md), ou [toutes les commandes en détail](../docs/commands.md).

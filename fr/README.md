@@ -28,7 +28,7 @@ Puis, dans le dépôt git de votre projet :
 rico install
 ```
 
-`rico install` pose quelques questions (langue, façon de travailler, outil d'IA). Appuyez sur Entrée pour garder chaque valeur par défaut. Rien n'est écrit avant la confirmation finale.
+`rico install` pose quelques questions (langue, outil d'IA). Appuyez sur Entrée pour garder chaque valeur par défaut. Rien n'est écrit avant la confirmation finale.
 
 Pas de Node ? Clonez le dépôt et lancez `./install.sh` à la place. Pour essayer sans installer : `npx rico-agent install`.
 
@@ -76,6 +76,7 @@ Un ticket peut être une clé de votre outil de tickets (Jira, Linear, GitHub is
 | `/rico-acceptance-testing` | Tester ce qui a été construit par rapport au ticket. |
 | `/rico-architecture` | Noter ou réviser une décision d'architecture. `verify` : vérifier que l'architecture et la fiche projet correspondent toujours au code. |
 | `/rico-retro` | Garder ce qui a été appris pour les prochains tickets. |
+| `/rico-clean` | Supprimer les dossiers des tickets fusionnés, après leur rétro. |
 
 Chaque commande, avec ses arrêts et ses agents : [docs/commands.md](docs/commands.md).
 
@@ -86,7 +87,7 @@ Chaque agent a un seul métier. Les commandes les appellent pour vous, et un bad
 | Agent | Métier |
 |---|---|
 | 🐧🧭 `pm` | Cadre le problème, compare les options, découpe en epics. |
-| 🐧📋 `po` | Rédige et découpe les tickets et les specs. |
+| 🐧📋 `po` | Rédige et découpe les tickets. |
 | 🐧🎨 `designer` | Parcours utilisateur, maquettes, revue de design. |
 | 🐧📐 `architect` | Décisions d'architecture. |
 | 🐧🔍 `analyst` | Lit le code, repère les risques, écrit le plan. |
@@ -99,22 +100,12 @@ Chaque agent a un seul métier. Les commandes les appellent pour vous, et un bad
 
 `/rico-init` peut aussi créer des agents dev qui connaissent une zone de votre projet (par exemple votre API ou votre application mobile).
 
-## Deux façons de travailler
-
-Vous choisissez à `rico install`, et vous changez avec `rico mode`.
-
-- **Agentic workflow.** Le ticket est la source. Les plans et les analyses sont des fichiers de travail, jetés après la livraison. Vous pouvez laisser les agents coder ou coder vous-même avec un guide.
-- **Spec Driven Development.** Une spec écrite est la source de vérité. Elle vit dans votre dépôt (`_rico/specs` par défaut), à côté de l'architecture et des règles de chaque partie du code, et chaque ligne de code renvoie à l'une de ses exigences. Les agents écrivent tout le code. Vous commencez par `/rico-spec <feature>`.
-
-Pour aller plus loin : [docs/spec-driven-development.md](docs/spec-driven-development.md).
-
 ## Ce que Rico fait à votre projet
 
 - **Votre dépôt reste propre.** Les fichiers de Rico vivent dans `~/.rico/`, hors de git. Votre dépôt ne reçoit que des liens, masqués pour git sur votre machine. `git status` ne change pas et votre équipe ne voit rien.
 - **Vos fichiers ne sont jamais remplacés.** Si un fichier ou un réglage existe déjà, Rico n'y touche pas et vous le dit.
 - **Rien de public sans vous.** Les commits, les pushs, les pull requests et les commentaires attendent tous votre « Valider ».
 - **Aucun secret.** Rico n'installe jamais d'outil à votre place, ne se connecte jamais à un compte et ne conserve jamais de jeton.
-- **Une exception, par choix.** En Spec Driven Development, les specs, l'architecture et les règles de chaque partie du code sont commitées dans votre dépôt, après votre validation. Vos agents et leurs modèles restent à vous.
 
 Pour tout retirer : `rico uninstall`. Vos notes de projet dans `~/.rico/` sont conservées.
 
@@ -125,7 +116,6 @@ rico install            # installer Rico dans le dépôt courant
 rico update          # après une mise à jour de Rico, ou après avoir modifié un agent
 rico status          # vos projets et leurs tickets en cours
 rico connect         # votre hébergeur de code, votre outil de tickets et votre outil de design
-rico mode            # changer de façon de travailler
 rico tool            # passer à un autre outil d'IA
 rico provider        # changer le fournisseur des modèles qui font tourner les agents
 rico model           # changer un modèle
@@ -143,7 +133,6 @@ Claude Code, OpenCode et Codex sont les outils de référence. Antigravity est �
 ## En savoir plus
 
 - [Les commandes en détail](docs/commands.md) : chaque commande, ses agents et ses arrêts.
-- [Deux façons de travailler](docs/spec-driven-development.md) : Agentic workflow et Spec Driven Development.
 - [Outils d'IA](docs/ai-tools.md) : les outils pris en charge et la liste de vérifications du premier lancement.
 - [La commande `rico`](docs/cli.md) : l'installation pas à pas, les intégrations, vos propres règles.
 - [Comment Rico fonctionne](docs/how-it-works.md) : les fichiers, les liens, le format des agents.

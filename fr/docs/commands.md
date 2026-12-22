@@ -20,12 +20,12 @@ Le parcours complet, du ticket à la pull request.
 
 0. **Estimation.** Avant qu'aucun agent ne tourne, Rico évalue la taille du ticket à partir de son texte et d'un rapide coup d'œil à ce qu'il touche, puis propose un parcours (`/rico-quick` pour un petit, le plan complet, ou d'abord un affinage pour un gros ou un flou) et l'effort avec lequel les agents travailleront. **Arrêt : vous choisissez.**
 1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. Le relecteur, qui ne l'a pas écrit, le vérifie point par point : chaque règle a son étape, l'ordre tient, les décisions d'architecture sont respectées, les tests sont prévus. **Arrêt : vous validez le plan, avec ce verdict sous les yeux.**
-2. **Les tests attendus, si vous les voulez.** Avant tout code, l'agent qa écrit les tests qui disent ce que le code doit faire, ses scénarios regroupés par critère, chacun en trois lignes courtes : étant donné un panier de 200 €, quand je passe commande, alors je paie 180 €. Le relecteur vérifie qu'aucune règle, aucune limite ni aucun cas d'erreur ne manque, et que les tests échouent sans le code. **Arrêt : vous validez les scénarios**, par leur numéro (« corrige le 2 : c'est 5,90 € »). Rico commite les tests et les verrouille avec `rico expect lock`. Pendant le code, `rico expect check` tourne avant chaque commit : si un test verrouillé a changé, Rico s'arrête et vous montre le diff, et vous seul pouvez l'accepter. Après la revue, l'agent qa écrit des erreurs plausibles et `rico expect selftest` met chacune dans le code : une erreur que les tests laissent passer est un test qui manque, que vous pouvez ajouter.
+2. **Les tests attendus, si vous les voulez.** Avant tout code, l'agent qa écrit les tests qui disent ce que le code doit faire, ses scénarios regroupés par critère, chacun en trois lignes courtes : étant donné un panier de 200 €, quand je passe commande, alors je paie 180 €. Il se demande aussi ce qu'un écran juste ne montre pas : ce qui doit être enregistré, et qui ne doit pas y avoir accès. Le relecteur vérifie qu'aucune règle, aucune limite ni aucun cas d'erreur ne manque, et que les tests échouent sans le code. **Arrêt : vous validez les scénarios**, par leur numéro (« corrige le 2 : c'est 5,90 € »). Rico commite les tests et les verrouille avec `rico expect lock` : les fichiers passent en lecture seule, et Claude Code refuse de les modifier. Pendant le code, `rico expect check` tourne avant chaque commit : si un test verrouillé a changé, Rico s'arrête et vous montre le diff, et vous seul pouvez l'accepter. Après la revue, l'agent qa écrit des erreurs plausibles et `rico expect selftest` met chacune dans le code : une erreur que les tests laissent passer est un test qui manque, que vous pouvez ajouter.
 3. **Code.** Vous choisissez comment :
    - `step` : une étape à la fois. **Arrêt après chaque étape : vous validez le commit.**
    - `auto` : toutes les étapes à la suite, avec des commits locaux. Il s'arrête au premier problème et ne fait jamais de push.
-   - `me` : vous écrivez le code, un assistant vous guide et vérifie votre diff. Agentic workflow uniquement.
-4. **Revue.** Le relecteur lit tout ce qui a changé. Les problèmes sont corrigés, puis relus, jusqu'à ce qu'il n'en reste aucun.
+   - `me` : vous écrivez le code, un assistant vous guide et vérifie votre diff.
+4. **Revue.** Le relecteur lit tout ce qui a changé. Les problèmes sont corrigés, puis relus, jusqu'à ce qu'il n'en reste aucun. Il trie aussi les fichiers par risque : cinq au plus à lire vous-même, parce qu'une erreur y coûte cher et ne se voit pas à l'écran (argent, données enregistrées, accès, ce qui sort, ce qui ne s'annule pas), chacun avec la question à se poser en le lisant. La visite guidée des fichiers commence par eux.
 5. **Ensuite, chacun vous est proposé :** une visite guidée des fichiers modifiés, la recette, la pull request.
 
 Si une partie du travail est déjà faite (un affinage, un plan validé), `/rico-build` repart de là.
@@ -37,7 +37,7 @@ Le parcours court, pour une petite correction.
 1. Si vous êtes sur la branche principale, Rico propose la branche du ticket et la crée avec votre accord. Rien n'est poussé.
 2. L'analyste vérifie qu'elle est vraiment petite et écrit un plan court. **Arrêt : vous validez.**
 3. Le code est écrit d'une traite, puis relu.
-4. **Arrêt : vous validez le commit.** La pull request vous est proposée.
+4. **Arrêt : vous validez le commit**, avec les fichiers sensibles à lire vous-même, s'il y en a. La pull request vous est proposée.
 
 Si la correction grossit (un fichier hors du plan, une deuxième partie du code, un comportement que personne n'a décrit), Rico le dit et vous renvoie vers `/rico-build`.
 
@@ -60,7 +60,7 @@ Pour une idée qui n'est pas encore un ticket.
 3. Le pm propose trois à cinq options, chiffrées par l'analyste, avec une recommandation. **Arrêt : vous choisissez.**
 4. Le pm écrit la décision : ce qui en fait partie, ce qui n'en fait pas partie, comment vous saurez que cela a marché. **Arrêt.**
 
-Le résultat est un brief. À partir de là : `/rico-spec` en Spec Driven Development, ou des brouillons de tickets à affiner ou à réaliser.
+Le résultat est un brief. À partir de là : des brouillons de tickets à affiner ou à réaliser.
 
 ### `/rico-design <topic or ticket>`
 
