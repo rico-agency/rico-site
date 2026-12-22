@@ -5,7 +5,7 @@ Vous tapez ces commandes dans votre outil d'IA, dans le dépôt où vous avez la
 Trois choses valent pour toutes :
 
 - **Une commande s'arrête et demande.** À chaque arrêt, vous avez le choix entre « Valider », « Corriger » et « Arrêter », et vous pouvez toujours taper votre propre réponse.
-- **Rien n'est public sans votre accord.** Aucun commit, push, pull request ou commentaire ne part tout seul. `rico guard` fait poser la question par l'outil d'IA lui-même avant un push ou une pull request, quand il a une telle règle ([détails](cli.md#demander-avant-un-push)).
+- **Rien n'est public sans votre accord.** Aucun push, pull request ou commentaire ne part tout seul, et aucun commit non plus, sauf les commits locaux du mode [`auto`](#le-laisser-travailler-seul-auto), que vous demandez. `rico guard` fait poser la question par l'outil d'IA lui-même avant un push ou une pull request, quand il a une telle règle ([détails](cli.md#demander-avant-un-push)).
 - **Vous pouvez partir et revenir.** Le travail est enregistré dans des fichiers. `/rico-status` vous dit où vous en êtes.
 
 Perdu ? `/rico-help` dit quoi faire maintenant et liste les commandes. Posez-lui aussi une question : `/rico-help comment relire une pull request ?`.
@@ -22,10 +22,10 @@ Le parcours complet, du ticket à la pull request. Les agents écrivent, la comm
 
 0. **Estimation.** Avant qu'aucun agent ne tourne, Rico évalue la taille du ticket à partir de son texte et d'un rapide coup d'œil à ce qu'il touche, puis propose un parcours (`/rico-quick` pour un petit, le plan complet, ou d'abord un affinage pour un gros ou un flou) et l'effort avec lequel les agents travailleront. **Arrêt : vous choisissez.**
 1. **Analyse et plan.** L'analyste lit le ticket et le code, puis écrit le plan : de petites étapes, un commit pour chacune. Le relecteur, qui ne l'a pas écrit, le vérifie point par point : chaque règle a son étape, l'ordre tient, les décisions d'architecture sont respectées, les tests sont prévus. **Arrêt : vous validez le plan, avec ce verdict sous les yeux.**
-2. **Les tests attendus, si vous les voulez.** Avant tout code, l'agent qa écrit les tests qui disent ce que le code doit faire, ses scénarios regroupés par critère, chacun en trois lignes courtes : étant donné un panier de 200 €, quand je passe commande, alors je paie 180 €. Il se demande aussi ce qu'un écran juste ne montre pas : ce qui doit être enregistré, et qui ne doit pas y avoir accès. Le relecteur vérifie qu'aucune règle, aucune limite ni aucun cas d'erreur ne manque, et que les tests échouent sans le code. **Arrêt : vous validez les scénarios**, par leur numéro (« corrige le 2 : c'est 5,90 € »). Rico commite les tests et les verrouille avec `rico expect lock` : les fichiers passent en lecture seule, et Claude Code refuse de les modifier. Pendant le code, `rico expect check` tourne avant chaque commit : si un test verrouillé a changé, Rico s'arrête et vous montre le diff, et vous seul pouvez l'accepter. Après la revue, l'agent qa écrit des erreurs plausibles et `rico expect selftest` met chacune dans le code : une erreur que les tests laissent passer est un test qui manque, que vous pouvez ajouter.
+2. **Les tests attendus, si vous les voulez.** Avant tout code, l'agent qa écrit les tests qui disent ce que le code doit faire, ses scénarios regroupés par critère, chacun en trois lignes courtes : étant donné un panier de 200 €, quand je passe commande, alors je paie 180 €. Il se demande aussi ce qu'un écran juste ne montre pas : ce qui doit être enregistré, et qui ne doit pas y avoir accès. Le relecteur vérifie qu'aucune règle, aucune limite ni aucun cas d'erreur ne manque, et que les tests échouent sans le code. **Arrêt : vous validez les scénarios**, par leur numéro (« corrige le 2 : c'est 5,90 € »). Rico commite les tests et les verrouille avec `rico expect lock` : les fichiers passent en lecture seule, et les outils d'IA qui ont une règle pour cela refusent de les modifier. Pendant le code, `rico expect check` tourne avant chaque commit : si un test verrouillé a changé, Rico s'arrête et vous montre le diff, et vous seul pouvez l'accepter. Après la revue, l'agent qa écrit des erreurs plausibles et `rico expect selftest` met chacune dans le code : une erreur que les tests laissent passer est un test qui manque, que vous pouvez ajouter.
 3. **Code.** Vous choisissez comment :
    - `step` : une étape à la fois. **Arrêt après chaque étape : vous validez le commit.**
-   - `auto` : toutes les étapes à la suite, avec des commits locaux. Il s'arrête au premier problème et ne fait jamais de push.
+   - `auto` : toutes les étapes à la suite, avec des commits locaux, puis la suite sans question, jusqu'à la pull request prête à envoyer ([détails](#le-laisser-travailler-seul-auto)). Il s'arrête au premier problème et ne fait jamais de push.
    - `me` : vous écrivez le code, un assistant vous guide et vérifie votre diff.
 4. **Revue.** Le relecteur lit tout ce qui a changé. Les problèmes sont corrigés, puis relus, jusqu'à ce qu'il n'en reste aucun. Il trie aussi les fichiers par risque : cinq au plus à lire vous-même, parce qu'une erreur y coûte cher et ne se voit pas à l'écran (argent, données enregistrées, accès, ce qui sort, ce qui ne s'annule pas), chacun avec la question à se poser en le lisant. La visite guidée des fichiers commence par eux.
 5. **Ensuite, chacun vous est proposé :** une visite guidée des fichiers modifiés, la recette, la pull request.
@@ -42,6 +42,19 @@ Le parcours court, pour une petite correction.
 4. **Arrêt : vous validez le commit**, avec les fichiers sensibles à lire vous-même, s'il y en a. La pull request vous est proposée.
 
 Si la correction grossit (un fichier hors du plan, une deuxième partie du code, un comportement que personne n'a décrit), Rico le dit et vous renvoie vers `/rico-build`.
+
+### Le laisser travailler seul : `auto`
+
+Ajoutez `auto` à la fin de l'une ou l'autre commande : `/rico-build PROJ-42 auto`, `/rico-quick PROJ-42 auto`.
+
+- **Vous décidez au début.** Le parcours, le plan et, dans `/rico-build`, les scénarios des tests attendus.
+- **Ensuite Rico avance sans poser de question.** Le code avec ses commits locaux, la revue, les corrections qui n'ont qu'une réponse claire (deux tours au plus), les mutants, le brouillon de la pull request.
+- **Il ne s'arrête que pour un problème.** Un test encore rouge après une correction, un test verrouillé qui a changé, un fichier hors du plan, un comportement que personne n'a décrit. Vous répondez, et il reprend.
+- **Vous décidez à la fin.** Rico montre ce qui a été fait, ce qui reste, ce qui n'a pas été vérifié et les fichiers à lire vous-même. Rien n'est poussé avant votre accord.
+
+Ce qu'il ne fait jamais seul : déverrouiller un test, choisir une règle métier, pousser. La visite guidée et la recette ne sont pas lancées : elles vous sont proposées à la fin. Ce que la revue n'a pas pu corriger seule, et les mutants que les tests ont laissé passer, y sont listés aussi, pas cachés.
+
+Votre outil d'IA peut encore poser ses propres questions de permission, pour lancer une commande ou modifier un fichier : elles viennent de ses réglages, pas de Rico.
 
 ### `/rico-plan <ticket>` et `/rico-do <ticket>`
 
