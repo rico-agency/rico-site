@@ -15,6 +15,7 @@
 | `rico connect` | Règle votre hébergeur de code, votre outil de tickets et votre outil de design. |
 | `rico guard` | Fait demander vos outils d'IA avant un push, une pull request ou un commentaire public. Proposé aussi à la fin de `rico install`. |
 | `rico expect lock <KEY> <file>...` | Verrouille les tests attendus d'un ticket. `rico expect check <KEY>` dit ensuite si l'un d'eux a changé, et `rico expect selftest <KEY> --run "<command>"` s'ils attrapent les erreurs. `rico expect unlock <KEY>` ouvre le verrou. |
+| `rico trace check <KEY>` | Vérifie le suivi d'un ticket : chaque règle a son étape du plan et son scénario. `rico trace files <KEY>` vérifie que chaque fichier modifié est nommé par le plan. [Détails](#v-rifier-le-suivi-d-un-ticket). |
 | `rico extend <name>` | Ajoute vos propres règles à un agent ou à une commande. |
 | `rico tool [tool]` | Fait passer le projet à un autre outil d'IA : sauvegarde le dossier du projet dans un fichier, retire les liens de l'ancien outil, installe le nouveau. `--yes` ne demande rien. |
 | `rico provider [provider]` | Change le fournisseur des modèles qui font tourner les agents (`claude`, `gpt`, `gemini`…), pour l'outil qui vous laisse choisir : OpenCode. |
@@ -189,6 +190,34 @@ Aucune n'est nouvelle. Rico les réunit pour un cas où celui qui écrit le code
 | Mutants (test de mutation) | les fausses erreurs, et `rico expect selftest` |
 
 Un outil de test de mutation (Stryker, PIT…) fabrique seul beaucoup de mutants, à partir de petits changements du code : `>` devient `>=`. Dans Rico, l'agent qa en écrit quelques-uns pour le ticket, proches de ses règles : « la remise s'applique aussi en dessous de 100 € ». Un bon résultat vaut donc pour ces erreurs-là, pas pour toutes les erreurs possibles. Si votre projet a déjà un tel outil, gardez-le : les deux se complètent.
+
+## Vérifier le suivi d'un ticket
+
+```bash
+rico trace check PROJ-42
+rico trace files PROJ-42
+```
+
+Un ticket est découpé en règles, numérotées `C-1`, `C-2`… Chacune est suivie dans un tableau, `TRACE.md` : son étape du plan, son code, son test. Ce sont les agents qui écrivent ce tableau. Ces deux commandes le vérifient, pour que « chaque règle est couverte » soit dit par la commande, pas par un agent.
+
+`rico trace check` lit trois fichiers du ticket et les compare :
+
+- chaque règle a une étape, et cette étape existe dans le plan ;
+- le plan et le tableau nomment les mêmes règles, étape par étape ;
+- une fois les scénarios écrits, chaque règle en a un dans `SCENARIOS.md`, ou une ligne qui dit pourquoi elle n'en a pas.
+
+`rico trace files` compare ce que git dit avoir changé depuis la validation du plan avec les fichiers que le plan nomme. Un fichier que personne n'a prévu est l'endroit où l'IA a improvisé : il est nommé, et vous décidez s'il reste.
+
+```text
+✗ C-3: no plan step in TRACE.md. An item without a step is not built.
+✗ config.py: changed since the plan was validated, and no step of the plan names it.
+```
+
+- **Quand** : `/rico-plan` lance la première après le plan et avant le verrou des tests attendus ; `/rico-do` lance la première avant de coder et la seconde avant chaque commit ; la revue lance les deux.
+- **Code 0** quand tout tient, **1** quand un lien manque ou qu'un fichier est hors du plan, **2** quand un fichier du ticket manque. Une ligne que la commande ne sait pas lire compte comme un problème, jamais comme un succès.
+- **Rien n'est écrit, et aucune IA n'est interrogée.** Les commandes ne font que lire. Elles n'empêchent pas l'IA d'écrire un fichier : elles le voient après coup, avant le commit.
+- **Ce qu'elles ne vérifient pas** : que le test nommé pour une règle vérifie bien cette règle. Cela reste la lecture du relecteur, puis le travail des mutants.
+- Un test attendu verrouillé compte comme prévu. Un fichier que vous acceptez hors du plan est écrit dans le plan avec votre raison, et la commande passe.
 
 ## Ajouter vos propres règles
 
